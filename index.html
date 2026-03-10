@@ -11,7 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
+/* ══════════════════════════════════════
+   TOKENS
+══════════════════════════════════════ */
+:root{
   --bg:#080c10; --bg2:#0e1318;
   --surface:#131920; --surface2:#1a2330; --surface3:#202d3d;
   --border:#1e2d3d; --border2:#263547;
@@ -28,7 +31,8 @@ body{
   background-image:radial-gradient(circle,#1a2a3a 1px,transparent 1px);
   background-size:28px 28px;
 }
-/* NAV */
+
+/* ══ NAV ══ */
 #nav{
   position:fixed;bottom:0;left:0;right:0;z-index:200;
   background:rgba(8,12,16,.96);backdrop-filter:blur(16px);
@@ -43,28 +47,34 @@ body{
 }
 .nav-btn svg{width:20px;height:20px}
 .nav-btn.active{color:var(--gold)}
-/* SCREENS */
+
+/* ══ SCREENS ══ */
 .screen{display:none;padding:16px 14px;max-width:480px;margin:0 auto}
 .screen.active{display:block}
-/* TYPOGRAPHY */
-.page-title{font-family:'Archivo Black',sans-serif;font-size:28px;letter-spacing:-.5px;color:var(--text);margin-bottom:2px}
+
+/* ══ TYPE ══ */
+.page-title{font-family:'Archivo Black',sans-serif;font-size:28px;letter-spacing:-.5px;margin-bottom:2px}
 .page-sub{font-size:12px;color:var(--text2);margin-bottom:18px;letter-spacing:.3px}
 .section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text3);margin:18px 0 8px}
-/* CARDS */
+
+/* ══ CARDS ══ */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin-bottom:10px}
 .card-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.8px;color:var(--text3);margin-bottom:8px}
+
 /* HERO */
 .hero{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
   padding:20px 18px 18px;margin-bottom:10px;position:relative;overflow:hidden;
 }
-.hero::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--gold),var(--gba2),var(--gba3));
-}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gba2),var(--gba3))}
 .hero-eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--text3);margin-bottom:6px}
-.hero-amount{font-family:'Archivo Black',sans-serif;font-size:58px;line-height:1;color:var(--gold);letter-spacing:-2px}
+.hero-row{display:flex;align-items:center;gap:10px}
+.hero-amount{font-family:'Archivo Black',sans-serif;font-size:52px;line-height:1;color:var(--gold);letter-spacing:-2px;flex:1}
 .hero-meta{font-size:12px;color:var(--text2);margin-top:6px}
+.eye-btn{background:none;border:none;cursor:pointer;color:var(--text3);padding:4px;flex:none;transition:color .2s}
+.eye-btn:hover{color:var(--gold)}
+
 /* PKT ROW */
 .pkt-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
 .pkt-cell{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 10px;text-align:center}
@@ -73,13 +83,13 @@ body{
 .pkt-cell-val.gold{color:var(--gold)}
 .pkt-cell-val.green{color:var(--ok)}
 .pkt-cell-val.red{color:var(--danger)}
+
 /* CARGADOS */
 .cargados-card{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
   padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;
 }
-/* GRID */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+
 /* COUNTER ROW */
 .counter-row{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
@@ -88,30 +98,22 @@ body{
 .counter-row-val{font-family:'Archivo Black',sans-serif;font-size:36px;color:var(--text);flex:1;text-align:center;line-height:1}
 .counter-row-btns{display:flex;gap:8px;flex:none;align-items:center}
 .cbtn{
-  width:48px;height:48px;border-radius:50%;border:none;font-size:24px;font-weight:900;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;transition:transform .1s,filter .15s;
+  width:48px;height:48px;border-radius:50%;border:none;font-size:24px;font-weight:900;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:transform .1s,filter .15s;
 }
-.cbtn:active{transform:scale(.9);filter:brightness(.8)}
+.cbtn:active{transform:scale(.88);filter:brightness(.75)}
 .cbtn-minus{background:var(--surface3);color:var(--text2)}
 .cbtn-plus{background:var(--gold);color:#000}
-/* BICI */
-.bici-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
-  display:flex;align-items:center;padding:12px 14px;gap:12px;
-}
-.bici-val{font-family:'Archivo Black',sans-serif;font-size:36px;color:var(--gba2);line-height:1;text-align:center;min-width:44px}
+.cbtn-sm{width:42px;height:42px;font-size:20px}
+
 /* PILLS */
 .pill{display:inline-flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 .pill-caba{background:var(--caba);color:#000}
 .pill-gba1{background:var(--gba1);color:#000}
 .pill-gba2{background:var(--gba2);color:#000}
 .pill-gba3{background:var(--gba3);color:#fff}
-/* COLECTAS */
-.colecta-total{
-  font-family:'Archivo Black',sans-serif;font-size:108px;line-height:1;color:var(--gold);
-  text-align:center;letter-spacing:-4px;text-shadow:0 0 60px rgba(245,200,66,.2);
-}
-.last-pkg{text-align:center;font-size:16px;color:var(--text2);margin:4px 0 20px}
+
 /* BUTTONS */
 .btn{
   display:flex;align-items:center;justify-content:center;gap:6px;
@@ -124,8 +126,10 @@ body{
 .btn-ok{background:var(--ok);color:#000}
 .btn-danger{background:var(--danger);color:#fff}
 .btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border2)}
+.btn-info{background:var(--info);color:#fff}
 .btn-sm{padding:10px 16px;font-size:13px;width:auto;display:inline-flex;border-radius:var(--r-sm)}
-.btn-disabled{opacity:.35;pointer-events:none;cursor:not-allowed}
+.btn-disabled{opacity:.35;pointer-events:none}
+
 /* INPUTS */
 .inp-group{margin-bottom:14px}
 .inp-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:6px;display:block}
@@ -136,8 +140,9 @@ body{
 }
 .inp:focus{border-color:var(--gold)}
 select.inp{appearance:none}
+
 /* MODALS */
-.overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.8);align-items:flex-end;justify-content:center}
+.overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.82);align-items:flex-end;justify-content:center}
 .overlay.open{display:flex}
 .modal{
   background:var(--bg2);border:1px solid var(--border);border-radius:22px 22px 0 0;
@@ -148,6 +153,7 @@ select.inp{appearance:none}
 .modal-drag{width:40px;height:4px;background:var(--border2);border-radius:2px;margin:14px auto 18px}
 .modal-title{font-family:'Archivo Black',sans-serif;font-size:22px;color:var(--gold);margin-bottom:18px;letter-spacing:-.3px}
 @keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:none;opacity:1}}
+
 /* TOAST */
 #toast{
   position:fixed;top:18px;left:50%;transform:translateX(-50%);
@@ -158,33 +164,58 @@ select.inp{appearance:none}
   white-space:nowrap;max-width:90vw;letter-spacing:.2px;
 }
 #toast.show{opacity:1}
+
+/* COLECTA SCREEN */
+.colecta-big{
+  font-family:'Archivo Black',sans-serif;font-size:108px;line-height:1;color:var(--gold);
+  text-align:center;letter-spacing:-4px;text-shadow:0 0 60px rgba(245,200,66,.2);
+}
+.last-pkg{text-align:center;font-size:16px;color:var(--text2);margin:4px 0 16px}
+
+/* COLECTA HISTORY ITEM */
+.col-hist-item{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:13px 16px;margin-bottom:8px;
+}
+.col-hist-title{font-family:'Archivo Black',sans-serif;font-size:15px;color:var(--gold);margin-bottom:4px}
+.col-hist-row{font-size:12px;color:var(--text2);margin-top:2px}
+.col-hist-row span{color:var(--text);font-weight:600}
+
+/* ZONE BREAKDOWN */
+.zone-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.zone-row:last-child{border-bottom:none}
+.zone-row-val{font-family:'Archivo Black',sans-serif;font-size:22px}
+.zone-row-earn{font-size:12px;color:var(--text2)}
+
+/* STRIP */
+.strip-row{display:flex;gap:8px;margin-bottom:10px}
+.strip-cell{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 10px;text-align:center;cursor:pointer}
+.strip-cell:active{border-color:var(--gold)}
+.strip-val{font-family:'Archivo Black',sans-serif;font-size:30px;line-height:1}
+.strip-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-top:4px}
+
 /* HISTORY */
 .hist-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;margin-bottom:10px}
 .hist-date{font-size:11px;color:var(--text3);margin-bottom:4px}
 .hist-gain{font-family:'Archivo Black',sans-serif;font-size:30px;color:var(--gold);letter-spacing:-1px}
 .hist-meta{font-size:12px;color:var(--text2);margin-top:3px}
 .hist-actions{display:flex;gap:8px;margin-top:12px}
-/* VEHICLES */
+
+/* VEHICLE */
 .veh-card{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
-  padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:8px;
-  cursor:pointer;transition:border-color .2s;
+  padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;
 }
 .veh-card.active-v{border-color:var(--gold)}
-.veh-icon{font-size:34px;line-height:1}
-.veh-info{flex:1}
-.veh-name{font-weight:700;font-size:15px}
-.veh-type{font-size:12px;color:var(--text2)}
+
 /* PICKERS */
 .icon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
-.icon-opt{
-  background:var(--surface2);border:2px solid var(--border2);border-radius:var(--r-sm);
-  padding:10px 4px;text-align:center;font-size:26px;cursor:pointer;transition:border-color .15s;
-}
+.icon-opt{background:var(--surface2);border:2px solid var(--border2);border-radius:var(--r-sm);padding:10px 4px;text-align:center;font-size:26px;cursor:pointer;transition:border-color .15s}
 .icon-opt.sel{border-color:var(--gold)}
 .color-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .color-dot{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:border-color .15s,transform .1s}
 .color-dot.sel{border-color:var(--gold);transform:scale(1.15)}
+
 /* MOTIVOS */
 .motivo-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
 .motivo-chip{
@@ -193,41 +224,34 @@ select.inp{appearance:none}
   color:var(--text2);transition:all .15s;line-height:1.3;
 }
 .motivo-chip.sel{border-color:var(--gold);color:var(--gold);background:rgba(245,200,66,.07)}
+
 /* STATS */
 .stat-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border)}
 .stat-row:last-child{border-bottom:none}
 .stat-lbl{font-size:13px;color:var(--text2)}
 .stat-val{font-family:'Archivo Black',sans-serif;font-size:20px;color:var(--text)}
 .stat-val.gold{color:var(--gold)}
+
 /* RATES */
 .rate-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.rate-row .pill{min-width:58px;justify-content:center}
+
 /* SUMMARY */
 .sum-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--text2)}
 .sum-row span:last-child{color:var(--text);font-weight:600}
 .sum-total{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-family:'Archivo Black',sans-serif;font-size:20px}
 .sum-total span:last-child{color:var(--gold)}
+
 /* NE */
 .ne-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
 .ne-body{flex:1}
-.ne-motivo{font-size:13px;font-weight:600}
-.ne-detail{font-size:11px;color:var(--text2);margin-top:2px}
-/* STRIP */
-.strip-row{display:flex;gap:8px;margin-bottom:10px}
-.strip-cell{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 10px;text-align:center;cursor:pointer;transition:border-color .15s}
-.strip-cell:active{border-color:var(--gold)}
-.strip-val{font-family:'Archivo Black',sans-serif;font-size:30px;line-height:1}
-.strip-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-top:4px}
-/* ZONE ROW */
-.zone-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
-.zone-row:last-child{border-bottom:none}
-.zone-row-val{font-family:'Archivo Black',sans-serif;font-size:22px}
-.zone-row-earn{font-size:12px;color:var(--text2)}
+
 /* ABOUT */
 .about-logo{font-family:'Archivo Black',sans-serif;font-size:52px;letter-spacing:-2px;color:var(--gold);text-align:center;margin:28px 0 6px}
-.about-ver{text-align:center;color:var(--text3);font-size:12px}
-.about-block{text-align:center;margin-top:28px;color:var(--text2);line-height:2;font-size:14px}
-.about-block strong{color:var(--text)}
+
+/* GRID2 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* SCROLLBAR */
 ::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
 </style>
@@ -235,7 +259,7 @@ select.inp{appearance:none}
 <body>
 <div id="toast"></div>
 
-<!-- ══ INICIO ══ -->
+<!-- ████ INICIO ████ -->
 <div id="s-home" class="screen active">
   <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
     <div>
@@ -247,20 +271,31 @@ select.inp{appearance:none}
       <div style="font-size:10px;color:var(--text3);margin-top:2px" id="h-veh-name">Sin vehículo</div>
     </div>
   </div>
+
   <!-- 1. GANANCIA -->
   <div class="hero">
     <div class="hero-eyebrow">Ganancia del día</div>
-    <div class="hero-amount" id="h-ganancia">$0</div>
+    <div class="hero-row">
+      <div class="hero-amount" id="h-ganancia">$0</div>
+      <button class="eye-btn" onclick="toggleEye()" id="eye-btn" title="Mostrar/ocultar">
+        <svg id="eye-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
     <div class="hero-meta" id="h-ganancia-meta">0 entregas · 0 colectas · 0 bicis</div>
   </div>
-  <!-- 2. PAQUETES CARGADOS -->
+
+  <!-- 2. CARGADOS -->
   <div class="cargados-card">
     <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.8px;color:var(--text3);white-space:nowrap">Cargados hoy</div>
     <input type="number" class="inp" id="inp-cargados" placeholder="Ej: 64"
       style="flex:1;padding:10px 12px;font-size:16px;font-weight:700" inputmode="numeric">
     <button class="btn btn-gold btn-sm" onclick="setCargados()">OK</button>
   </div>
-  <!-- 3-4. ENTREGADOS / RESTANTES / CARGADOS -->
+
+  <!-- 3-4-5 -->
   <div class="pkt-row">
     <div class="pkt-cell">
       <div class="pkt-cell-label">Entregados</div>
@@ -275,7 +310,8 @@ select.inp{appearance:none}
       <div class="pkt-cell-val gold" id="h-cargados">0</div>
     </div>
   </div>
-  <!-- 5-6. COLECTAS + BICIS -->
+
+  <!-- COLECTAS + BICIS -->
   <div class="strip-row">
     <div class="strip-cell" onclick="go('s-colectas')">
       <div class="strip-val" style="color:var(--info)" id="h-colectas">0</div>
@@ -286,6 +322,7 @@ select.inp{appearance:none}
       <div class="strip-lbl">Bicicletas</div>
     </div>
   </div>
+
   <!-- ZONA BREAKDOWN -->
   <div class="card">
     <div class="card-label">Entregas por zona</div>
@@ -294,31 +331,35 @@ select.inp{appearance:none}
     <div class="zone-row"><span class="pill pill-gba2">GBA2</span><div style="text-align:right"><div class="zone-row-val" id="hbr-gba2">0</div><div class="zone-row-earn" id="hbr-gba2-e">$0</div></div></div>
     <div class="zone-row"><span class="pill pill-gba3">GBA3</span><div style="text-align:right"><div class="zone-row-val" id="hbr-gba3">0</div><div class="zone-row-earn" id="hbr-gba3-e">$0</div></div></div>
   </div>
+
   <button class="btn btn-danger" id="btn-close-day" onclick="openCloseDay()" style="margin-top:4px">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
     Cerrar día
   </button>
 </div>
 
-<!-- ══ ENTREGAS ══ -->
+<!-- ████ ENTREGAS ████ -->
 <div id="s-entregas" class="screen">
   <div class="page-title">Entregas</div>
   <div class="page-sub">Tocá +1 / −1 para registrar</div>
+
   <div class="section-label">Por zona</div>
   <div id="zone-counters"></div>
+
   <div class="section-label" style="margin-top:20px">Bicicletas</div>
-  <div class="bici-card">
-    <div style="font-size:28px">🚲</div>
+  <div class="counter-row">
+    <span style="font-size:26px">🚲</span>
     <div style="flex:1">
       <div style="font-weight:700;font-size:13px">Bicicletas</div>
       <div style="font-size:11px;color:var(--text2)">$5.000 c/u · cuenta como paquete</div>
     </div>
     <div class="counter-row-btns">
       <button class="cbtn cbtn-minus" ontouchstart="" onclick="doBici(-1)">−</button>
-      <div class="bici-val" id="cnt-bicis">0</div>
+      <div class="counter-row-val" id="cnt-bicis" style="color:var(--gba2);min-width:44px">0</div>
       <button class="cbtn cbtn-plus" ontouchstart="" onclick="doBici(1)">+</button>
     </div>
   </div>
+
   <div class="section-label" style="margin-top:20px">No entregados</div>
   <button class="btn btn-ghost" onclick="openNoEntregado()" style="margin-bottom:10px">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -327,56 +368,69 @@ select.inp{appearance:none}
   <div id="ne-list"></div>
 </div>
 
-<!-- ══ COLECTAS ══ -->
+<!-- ████ COLECTAS ████ -->
 <div id="s-colectas" class="screen">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-    <div class="page-title">Colectas</div>
-    <button class="btn btn-ok btn-sm" onclick="addColecta()">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      + Colecta
-    </button>
-  </div>
-  <div class="page-sub" id="col-sub">0 colectas · $0</div>
-  <div class="colecta-total" id="big-colectados">0</div>
-  <div class="last-pkg" id="last-pkg">— sin paquetes aún —</div>
+  <div class="page-title">Colectas</div>
+  <div class="page-sub" id="col-sub">0 colectas guardadas</div>
+
+  <!-- BIG TOTAL -->
+  <div class="colecta-big" id="big-colectados">0</div>
+  <div class="last-pkg" id="last-pkg"><span style="color:var(--text3)">— sin paquetes aún —</span></div>
+
+  <!-- FLEX -->
   <div class="section-label">FLEX</div>
   <div id="col-flex"></div>
+
+  <!-- PARTICULAR -->
   <div class="section-label">PARTICULAR</div>
   <div id="col-part"></div>
+
+  <!-- REGISTRAR COLECTA -->
+  <button class="btn btn-ok" onclick="registrarColecta()" style="margin-top:12px;margin-bottom:20px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+    Registrar colecta
+  </button>
+
+  <!-- HISTORIAL COLECTAS DEL DÍA -->
+  <div id="colectas-hist"></div>
 </div>
 
-<!-- ══ COMBUSTIBLE ══ -->
+<!-- ████ COMBUSTIBLE ████ -->
 <div id="s-combustible" class="screen">
   <div class="page-title">Combustible</div>
   <div class="page-sub">Km, cargas y peajes</div>
+
   <div class="section-label">Kilometraje del día</div>
   <div class="card">
-    <div class="grid2">
-      <div class="inp-group" style="margin-bottom:0"><label class="inp-label">Km inicial</label><input type="number" class="inp" id="km-i" inputmode="numeric" placeholder="128500"></div>
-      <div class="inp-group" style="margin-bottom:0"><label class="inp-label">Km final</label><input type="number" class="inp" id="km-f" inputmode="numeric" placeholder="128850"></div>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="inp-label">Km inicial</label><input type="number" class="inp" id="km-i" inputmode="numeric" placeholder="128500"></div>
+      <div><label class="inp-label">Km final</label><input type="number" class="inp" id="km-f" inputmode="numeric" placeholder="128850"></div>
     </div>
-    <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;justify-content:space-between">
       <span style="font-family:'Archivo Black';font-size:28px;color:var(--gold)" id="km-rec">0 km</span>
       <button class="btn btn-gold btn-sm" onclick="saveKm()">Guardar</button>
     </div>
   </div>
+
   <div class="section-label">Cargas de combustible</div>
   <button class="btn btn-ghost" onclick="openModal('m-comb')" style="margin-bottom:10px">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     Nueva carga
   </button>
   <div id="comb-list"></div>
+
   <div class="section-label">Peajes</div>
   <button class="btn btn-ghost" onclick="openModal('m-peaje')" style="margin-bottom:10px">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     Nuevo peaje
   </button>
   <div id="peaje-list"></div>
+
   <div class="section-label">Reintegro estimado (mes)</div>
-  <div class="card" id="reintegro-card">Calculando...</div>
+  <div class="card" id="reintegro-card"></div>
 </div>
 
-<!-- ══ VEHÍCULOS ══ -->
+<!-- ████ VEHÍCULOS ████ -->
 <div id="s-vehicles" class="screen">
   <div class="page-title">Vehículos</div>
   <div class="page-sub">Seleccioná tu vehículo activo</div>
@@ -387,7 +441,7 @@ select.inp{appearance:none}
   <div id="veh-list"></div>
 </div>
 
-<!-- ══ HISTORIAL ══ -->
+<!-- ████ HISTORIAL ████ -->
 <div id="s-history" class="screen">
   <div class="page-title">Historial</div>
   <div class="page-sub">Días anteriores guardados</div>
@@ -398,10 +452,11 @@ select.inp{appearance:none}
   </div>
 </div>
 
-<!-- ══ ESTADÍSTICAS ══ -->
+<!-- ████ ESTADÍSTICAS ████ -->
 <div id="s-stats" class="screen">
   <div class="page-title">Estadísticas</div>
   <div class="page-sub">Rendimiento y gastos</div>
+
   <div class="section-label">Ganancias</div>
   <div class="card">
     <div class="stat-row"><span class="stat-lbl">Hoy</span><span class="stat-val gold" id="st-hoy">$0</span></div>
@@ -409,6 +464,7 @@ select.inp{appearance:none}
     <div class="stat-row"><span class="stat-lbl">Mes</span><span class="stat-val gold" id="st-mes">$0</span></div>
     <div class="stat-row"><span class="stat-lbl">Promedio diario</span><span class="stat-val" id="st-prom">$0</span></div>
   </div>
+
   <div class="section-label">Entregas</div>
   <div class="card">
     <div class="stat-row"><span class="stat-lbl">Tasa de éxito</span><span class="stat-val" id="st-tasa">—</span></div>
@@ -417,6 +473,7 @@ select.inp{appearance:none}
     <div class="stat-row"><span class="stat-lbl">GBA2</span><span class="stat-val" id="st-gba2">0</span></div>
     <div class="stat-row"><span class="stat-lbl">GBA3</span><span class="stat-val" id="st-gba3">0</span></div>
   </div>
+
   <div class="section-label">Gastos del mes</div>
   <div class="card">
     <div class="stat-row"><span class="stat-lbl">Combustible</span><span class="stat-val" id="st-comb">$0</span></div>
@@ -425,27 +482,32 @@ select.inp{appearance:none}
   </div>
 </div>
 
-<!-- ══ CONFIG ══ -->
+<!-- ████ CONFIG ████ -->
 <div id="s-config" class="screen">
   <div class="page-title">Config</div>
   <div class="page-sub">Tarifas y preferencias</div>
+
   <div class="section-label">Tarifa por zona ($/paquete)</div>
   <div class="card">
-    <div class="rate-row"><span class="pill pill-caba">CABA</span><input type="number" class="inp" id="r-caba" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--text3)">$/pkg</span></div>
-    <div class="rate-row"><span class="pill pill-gba1">GBA1</span><input type="number" class="inp" id="r-gba1" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--text3)">$/pkg</span></div>
-    <div class="rate-row"><span class="pill pill-gba2">GBA2</span><input type="number" class="inp" id="r-gba2" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--text3)">$/pkg</span></div>
-    <div class="rate-row"><span class="pill pill-gba3">GBA3</span><input type="number" class="inp" id="r-gba3" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--text3)">$/pkg</span></div>
+    <div class="rate-row"><span class="pill pill-caba" style="min-width:58px;justify-content:center">CABA</span><input type="number" class="inp" id="r-caba" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--text3)">$/pkg</span></div>
+    <div class="rate-row"><span class="pill pill-gba1" style="min-width:58px;justify-content:center">GBA1</span><input type="number" class="inp" id="r-gba1" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--text3)">$/pkg</span></div>
+    <div class="rate-row"><span class="pill pill-gba2" style="min-width:58px;justify-content:center">GBA2</span><input type="number" class="inp" id="r-gba2" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--text3)">$/pkg</span></div>
+    <div class="rate-row"><span class="pill pill-gba3" style="min-width:58px;justify-content:center">GBA3</span><input type="number" class="inp" id="r-gba3" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--text3)">$/pkg</span></div>
     <button class="btn btn-gold" style="margin-top:12px" onclick="saveRates()">Guardar tarifas</button>
   </div>
+
   <div class="section-label">Acerca de</div>
   <div class="card">
     <div class="about-logo">ML</div>
-    <div class="about-ver">Chofer App v2.0 · 2026</div>
-    <div class="about-block">Creado por <strong>Darío Andrada</strong><br><a href="mailto:dandrada23@gmail.com" style="color:var(--gold);text-decoration:none">dandrada23@gmail.com</a></div>
+    <div style="text-align:center;color:var(--text3);font-size:12px">Chofer App v3.0 · 2026</div>
+    <div style="text-align:center;margin-top:24px;color:var(--text2);line-height:2;font-size:14px">
+      Creado por <strong style="color:var(--text)">Darío Andrada</strong><br>
+      <a href="mailto:dandrada23@gmail.com" style="color:var(--gold);text-decoration:none">dandrada23@gmail.com</a>
+    </div>
   </div>
 </div>
 
-<!-- ══ NAV ══ -->
+<!-- ████ NAV ████ -->
 <nav id="nav">
   <button class="nav-btn active" data-s="s-home" onclick="go('s-home')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>Inicio
@@ -470,14 +532,19 @@ select.inp{appearance:none}
   </button>
 </nav>
 
-<!-- ══ MODALS ══ -->
+<!-- ████ MODALS ████ -->
+
+<!-- No entregado -->
 <div class="overlay" id="m-ne">
   <div class="modal">
     <div class="modal-drag"></div>
     <div class="modal-title">No entregado</div>
-    <div class="inp-group"><label class="inp-label">Cantidad de paquetes</label><input type="number" class="inp" id="ne-cant" placeholder="1" inputmode="numeric"></div>
+    <div class="inp-group"><label class="inp-label">Cantidad</label><input type="number" class="inp" id="ne-cant" placeholder="1" inputmode="numeric"></div>
     <div class="inp-group"><label class="inp-label">Zona</label>
-      <select class="inp" id="ne-zona"><option value="caba">CABA</option><option value="gba1">GBA1</option><option value="gba2">GBA2</option><option value="gba3">GBA3</option></select>
+      <select class="inp" id="ne-zona">
+        <option value="caba">CABA</option><option value="gba1">GBA1</option>
+        <option value="gba2">GBA2</option><option value="gba3">GBA3</option>
+      </select>
     </div>
     <label class="inp-label">Motivo</label>
     <div class="motivo-grid" id="motivo-grid"></div>
@@ -488,6 +555,7 @@ select.inp{appearance:none}
   </div>
 </div>
 
+<!-- Combustible -->
 <div class="overlay" id="m-comb">
   <div class="modal">
     <div class="modal-drag"></div>
@@ -502,6 +570,7 @@ select.inp{appearance:none}
   </div>
 </div>
 
+<!-- Peaje -->
 <div class="overlay" id="m-peaje">
   <div class="modal">
     <div class="modal-drag"></div>
@@ -515,6 +584,7 @@ select.inp{appearance:none}
   </div>
 </div>
 
+<!-- Vehículo -->
 <div class="overlay" id="m-veh">
   <div class="modal">
     <div class="modal-drag"></div>
@@ -533,6 +603,7 @@ select.inp{appearance:none}
   </div>
 </div>
 
+<!-- Cerrar día -->
 <div class="overlay" id="m-close">
   <div class="modal">
     <div class="modal-drag"></div>
@@ -543,6 +614,7 @@ select.inp{appearance:none}
   </div>
 </div>
 
+<!-- Historial detalle -->
 <div class="overlay" id="m-hist">
   <div class="modal">
     <div class="modal-drag"></div>
@@ -553,13 +625,15 @@ select.inp{appearance:none}
 </div>
 
 <script>
-// ─── CONSTANTS ───
+// ═══════════════════════════════════════
+//  CONSTANTS
+// ═══════════════════════════════════════
 const DEF_RATES={caba:1726,gba1:1987,gba2:2938,gba3:3582};
 const ZONES=['caba','gba1','gba2','gba3'];
 const ZL={caba:'CABA',gba1:'GBA1',gba2:'GBA2',gba3:'GBA3'};
 const MOTIVOS=['No había nadie','Dirección incorrecta','Vehículo averiado',
   'No llegué antes de las 23hs','Reprogramado por el cliente',
-  'No supo la clave secreta','Venta caída','Demorado'];
+  'No supo la clave secreta','Venta caída','Venta duplicada'];
 const ICONS=[{e:'🚗',l:'Auto'},{e:'🚙',l:'SUV'},{e:'🚐',l:'Utilitario'},
   {e:'🚚',l:'Camión'},{e:'🛻',l:'Pickup'},{e:'🏍️',l:'Moto'},{e:'🚌',l:'Bus'},{e:'🚛',l:'Semi'}];
 const COLORS=[
@@ -567,56 +641,136 @@ const COLORS=[
   {n:'rojo',h:'#e74c3c'},{n:'azul',h:'#2980b9'},{n:'dorado',h:'#f39c12'},{n:'plateado',h:'#bdc3c7'}
 ];
 
-// ─── STATE ───
+// ═══════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════
 function todayLabel(){return new Date().toLocaleDateString('es-AR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})}
 function todayISO(){return new Date().toISOString().slice(0,10)}
 function fmt(n){return '$'+Math.round(n).toLocaleString('es-AR')}
+function timeNow(){return new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}
+
 function freshDay(){
-  return{label:todayLabel(),iso:todayISO(),cargados:0,
-    entregas:{caba:0,gba1:0,gba2:0,gba3:0},noEntregados:[],
-    bicis:0,colectas:0,
-    pColectados:{flex:{caba:0,gba1:0,gba2:0,gba3:0},part:{caba:0,gba1:0,gba2:0,gba3:0}},
-    kmI:0,kmF:0,combustible:[],peajes:[]};
+  return{
+    label:todayLabel(),iso:todayISO(),cargados:0,
+    entregas:{caba:0,gba1:0,gba2:0,gba3:0},
+    noEntregados:[],bicis:0,
+    // colectas = array of saved colectas
+    colectas:[],
+    // current colecta counters (not yet saved)
+    curFlex:{caba:0,gba1:0,gba2:0,gba3:0},
+    curPart:{caba:0,gba1:0,gba2:0,gba3:0},
+    kmI:0,kmF:0,combustible:[],peajes:[]
+  };
 }
 
-let S={rates:{...DEF_RATES},today:freshDay(),vehicles:[],activeVeh:null,history:[],lastColTime:null,lastColZone:null};
-let _colTimer=null,_selMotivo=null,_selIcon='🚚',_selColor='blanco';
+let S={
+  rates:{...DEF_RATES},
+  today:freshDay(),
+  vehicles:[],activeVeh:null,
+  history:[],
+  eyeOpen:true,
+  lastColTime:null,lastColZone:null
+};
+let _selMotivo=null,_selIcon='🚚',_selColor='blanco';
+let _colTimer=null;
+let _tt;
 
-// ─── COMPUTED ───
-const totE=()=>ZONES.reduce((a,z)=>a+S.today.entregas[z],0);
-const gainE=()=>ZONES.reduce((a,z)=>a+S.today.entregas[z]*S.rates[z],0);
-const gainC=()=>S.today.colectas*10000;
-const gainB=()=>S.today.bicis*5000;
-const gainT=()=>gainE()+gainC()+gainB();
-const totCol=()=>ZONES.reduce((a,z)=>a+S.today.pColectados.flex[z]+S.today.pColectados.part[z],0);
-const rest=()=>Math.max(0,S.today.cargados-totE()-S.today.bicis);
-const canDel=()=>S.today.cargados>0;
+// ═══════════════════════════════════════
+//  COMPUTED
+// ═══════════════════════════════════════
+const totE    = ()=>ZONES.reduce((a,z)=>a+S.today.entregas[z],0);
+const gainE   = ()=>ZONES.reduce((a,z)=>a+S.today.entregas[z]*S.rates[z],0);
+const gainC   = ()=>S.today.colectas.length*10000;
+const gainB   = ()=>S.today.bicis*5000;
+const gainT   = ()=>gainE()+gainC()+gainB();
+const rest    = ()=>Math.max(0,S.today.cargados-totE()-S.today.bicis);
+const canDel  = ()=>S.today.cargados>0;
+// current colecta counters total
+const curColT = ()=>ZONES.reduce((a,z)=>a+S.today.curFlex[z]+S.today.curPart[z],0);
+// all colected packages across saved colectas + current
+const totColSaved = ()=>S.today.colectas.reduce((a,c)=>a+c.total,0);
 
-// ─── PERSIST ───
-function save(){try{localStorage.setItem('mlc2',JSON.stringify(S))}catch(e){}}
+// ═══════════════════════════════════════
+//  PERSIST
+// ═══════════════════════════════════════
+function save(){try{localStorage.setItem('mlc3',JSON.stringify(S))}catch(e){}}
 function load(){
   try{
-    const d=JSON.parse(localStorage.getItem('mlc2')||'null');
+    const d=JSON.parse(localStorage.getItem('mlc3')||'null');
     if(!d)return;
     if(d.rates)S.rates=d.rates;
     if(d.vehicles)S.vehicles=d.vehicles;
     if(d.activeVeh!==undefined)S.activeVeh=d.activeVeh;
     if(d.history)S.history=d.history;
+    if(d.eyeOpen!==undefined)S.eyeOpen=d.eyeOpen;
     if(d.today&&d.today.iso===todayISO())S.today=d.today;
+    if(d.lastColTime)S.lastColTime=d.lastColTime;
+    if(d.lastColZone)S.lastColZone=d.lastColZone;
   }catch(e){}
 }
 
-// ─── RENDER ───
+// ═══════════════════════════════════════
+//  SOUND — Web Audio tap
+// ═══════════════════════════════════════
+let _actx=null;
+function playTap(){
+  try{
+    if(!_actx)_actx=new(window.AudioContext||window.webkitAudioContext)();
+    const o=_actx.createOscillator();
+    const g=_actx.createGain();
+    o.connect(g);g.connect(_actx.destination);
+    o.type='sine';o.frequency.setValueAtTime(880,_actx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(440,_actx.currentTime+0.06);
+    g.gain.setValueAtTime(0.18,_actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,_actx.currentTime+0.08);
+    o.start(_actx.currentTime);o.stop(_actx.currentTime+0.08);
+  }catch(e){}
+}
+
+// ═══════════════════════════════════════
+//  EYE TOGGLE
+// ═══════════════════════════════════════
+const EYE_OPEN=`<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+const EYE_CLOSED=`<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>`;
+
+function toggleEye(){
+  S.eyeOpen=!S.eyeOpen;
+  document.getElementById('eye-icon').innerHTML=S.eyeOpen?EYE_OPEN:EYE_CLOSED;
+  updateGananciaDisplay();
+  save();
+}
+
+function updateGananciaDisplay(){
+  const el=document.getElementById('h-ganancia');
+  if(S.eyeOpen){
+    el.textContent=fmt(gainT());
+    el.style.letterSpacing='-2px';
+    el.style.fontSize='52px';
+  } else {
+    el.textContent='$ ••••••••';
+    el.style.letterSpacing='2px';
+    el.style.fontSize='36px';
+  }
+}
+
+// ═══════════════════════════════════════
+//  RENDER ALL
+// ═══════════════════════════════════════
 function renderAll(){
   renderHome();renderZoneCounters();renderBicis();renderNEList();
   renderColectas();renderCombustible();renderVehicles();
-  renderHistory();renderStats();renderRates();save();
+  renderHistory();renderStats();renderRates();
+  save();
 }
 
+// ── HOME ──
 function renderHome(){
   document.getElementById('h-date').textContent=S.today.label;
-  document.getElementById('h-ganancia').textContent=fmt(gainT());
-  document.getElementById('h-ganancia-meta').textContent=`${totE()} entregas · ${S.today.colectas} colectas · ${S.today.bicis} bicis`;
+  updateGananciaDisplay();
+  document.getElementById('eye-icon').innerHTML=S.eyeOpen?EYE_OPEN:EYE_CLOSED;
+  document.getElementById('h-ganancia-meta').textContent=
+    `${totE()} entregas · ${S.today.colectas.length} colectas · ${S.today.bicis} bicis`;
+
   const ci=document.getElementById('inp-cargados');
   if(!ci.matches(':focus'))ci.value=S.today.cargados||'';
   document.getElementById('h-cargados').textContent=S.today.cargados;
@@ -625,27 +779,31 @@ function renderHome(){
   const re=document.getElementById('h-restantes');
   re.textContent=r;
   re.className='pkt-cell-val'+(r===0&&S.today.cargados>0?' red':'');
-  document.getElementById('h-colectas').textContent=S.today.colectas;
+  document.getElementById('h-colectas').textContent=S.today.colectas.length;
   document.getElementById('h-bicis').textContent=S.today.bicis;
   ZONES.forEach(z=>{
     document.getElementById(`hbr-${z}`).textContent=S.today.entregas[z];
     document.getElementById(`hbr-${z}-e`).textContent=fmt(S.today.entregas[z]*S.rates[z]);
   });
+
+  // veh badge
   const v=S.vehicles.find(v=>v.id===S.activeVeh);
   if(v){
     const ic=document.getElementById('h-veh-icon');
     ic.textContent=v.icon;ic.style.filter=colorFilter(v.color);
     document.getElementById('h-veh-name').textContent=`${v.marca} ${v.modelo}`;
-  }else{
+  } else {
     document.getElementById('h-veh-icon').textContent='🚚';
     document.getElementById('h-veh-icon').style.filter='none';
     document.getElementById('h-veh-name').textContent='Sin vehículo';
   }
-  // Cerrar día habilitado solo si hay colectas o cargados
-  const canClose=S.today.colectas>0||S.today.cargados>0;
+
+  // close btn
+  const canClose=S.today.colectas.length>0||S.today.cargados>0;
   document.getElementById('btn-close-day').className='btn btn-danger'+(canClose?'':' btn-disabled');
 }
 
+// ── ZONE COUNTERS ──
 function renderZoneCounters(){
   document.getElementById('zone-counters').innerHTML=ZONES.map(z=>`
     <div class="counter-row">
@@ -665,85 +823,126 @@ function renderNEList(){
     S.today.noEntregados.map((n,i)=>`
       <div class="ne-item">
         <span class="pill pill-${n.zona}">${ZL[n.zona]}</span>
-        <div class="ne-body"><div class="ne-motivo">${n.motivo}</div><div class="ne-detail">${n.cant} paquete${n.cant>1?'s':''}</div></div>
+        <div class="ne-body">
+          <div style="font-size:13px;font-weight:600">${n.motivo}</div>
+          <div style="font-size:11px;color:var(--text2)">${n.cant} paquete${n.cant>1?'s':''}</div>
+        </div>
         <button onclick="removeNE(${i})" style="background:none;border:none;color:var(--danger);font-size:20px;cursor:pointer;padding:4px">✕</button>
       </div>`).join('');
 }
 
+// ── COLECTAS ──
 function renderColectas(){
-  document.getElementById('big-colectados').textContent=totCol();
-  document.getElementById('col-sub').textContent=`${S.today.colectas} colectas · ${fmt(gainC())}`;
+  // big number = current counters being registered
+  const curTotal=curColT();
+  document.getElementById('big-colectados').textContent=curTotal;
+  document.getElementById('col-sub').textContent=
+    `${S.today.colectas.length} colecta${S.today.colectas.length!==1?'s':''} guardada${S.today.colectas.length!==1?'s':''} · ${fmt(gainC())}`;
+
+  // last pkg timer
   const lp=document.getElementById('last-pkg');
   if(S.lastColTime){
     const s=Math.round((Date.now()-S.lastColTime)/1000);
     const disp=s<60?`${s} seg`:`${Math.floor(s/60)}m ${s%60}s`;
     const z=S.lastColZone||'caba';
     lp.innerHTML=`<span style="font-weight:700;color:var(--text)">${disp}</span> — <span class="pill pill-${z}" style="font-size:13px">${ZL[z]}</span>`;
-  }else{
+  } else {
     lp.innerHTML=`<span style="color:var(--text3)">— sin paquetes aún —</span>`;
   }
-  ['flex','part'].forEach(t=>{
-    document.getElementById(t==='flex'?'col-flex':'col-part').innerHTML=
-      ZONES.map(z=>`
-        <div class="counter-row">
-          <span class="pill pill-${z}" style="min-width:62px;justify-content:center">${ZL[z]}</span>
-          <div class="counter-row-val" style="font-size:28px">${S.today.pColectados[t][z]}</div>
-          <div class="counter-row-btns">
-            <button class="cbtn cbtn-minus" style="width:42px;height:42px" ontouchstart="" onclick="doColect('${t}','${z}',-1)">−</button>
-            <button class="cbtn cbtn-plus" style="width:42px;height:42px" ontouchstart="" onclick="doColect('${t}','${z}',1)">+</button>
-          </div>
-        </div>`).join('');
-  });
+
+  // FLEX counters
+  document.getElementById('col-flex').innerHTML=ZONES.map(z=>`
+    <div class="counter-row">
+      <span class="pill pill-${z}" style="min-width:62px;justify-content:center">${ZL[z]}</span>
+      <div class="counter-row-val" style="font-size:28px">${S.today.curFlex[z]}</div>
+      <div class="counter-row-btns">
+        <button class="cbtn cbtn-minus cbtn-sm" ontouchstart="" onclick="doColect('flex','${z}',-1)">−</button>
+        <button class="cbtn cbtn-plus cbtn-sm" ontouchstart="" onclick="doColect('flex','${z}',1)">+</button>
+      </div>
+    </div>`).join('');
+
+  // PARTICULAR counters
+  document.getElementById('col-part').innerHTML=ZONES.map(z=>`
+    <div class="counter-row">
+      <span class="pill pill-${z}" style="min-width:62px;justify-content:center">${ZL[z]}</span>
+      <div class="counter-row-val" style="font-size:28px">${S.today.curPart[z]}</div>
+      <div class="counter-row-btns">
+        <button class="cbtn cbtn-minus cbtn-sm" ontouchstart="" onclick="doColect('part','${z}',-1)">−</button>
+        <button class="cbtn cbtn-plus cbtn-sm" ontouchstart="" onclick="doColect('part','${z}',1)">+</button>
+      </div>
+    </div>`).join('');
+
+  // saved colectas history
+  renderColectasHist();
 }
 
+function renderColectasHist(){
+  const el=document.getElementById('colectas-hist');
+  if(!S.today.colectas.length){el.innerHTML='';return}
+  el.innerHTML='<div class="section-label" style="margin-top:0">Colectas del día</div>'+
+    [...S.today.colectas].reverse().map(c=>`
+      <div class="col-hist-item">
+        <div class="col-hist-title">Colecta #${c.num}</div>
+        <div class="col-hist-row">Total paquetes: <span>${c.total}</span></div>
+        <div class="col-hist-row">FLEX: <span>${c.flex}</span></div>
+        <div class="col-hist-row">PARTICULAR: <span>${c.part}</span></div>
+        <div class="col-hist-row">Hora: <span>${c.hora}</span></div>
+      </div>`).join('');
+}
+
+// ── COMBUSTIBLE ──
 function renderCombustible(){
   const ci=document.getElementById('km-i'),cf=document.getElementById('km-f');
   if(!ci.matches(':focus'))ci.value=S.today.kmI||'';
   if(!cf.matches(':focus'))cf.value=S.today.kmF||'';
-  const rec=(S.today.kmF&&S.today.kmI)?S.today.kmF-S.today.kmI:0;
+  const rec=S.today.kmF&&S.today.kmI?S.today.kmF-S.today.kmI:0;
   document.getElementById('km-rec').textContent=rec>0?`${rec} km`:'0 km';
 
   const cl=document.getElementById('comb-list');
   cl.innerHTML=S.today.combustible.length
     ?S.today.combustible.map((c,i)=>`
-        <div class="hist-card" style="display:flex;justify-content:space-between;align-items:center">
+        <div class="hist-card" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-bottom:8px">
           <div><div style="font-weight:700">${c.lit}L · ${fmt(c.monto)}</div><div style="font-size:12px;color:var(--text2)">${c.km?c.km+' km':''}</div></div>
           <button onclick="removeComb(${i})" style="background:none;border:none;color:var(--danger);font-size:20px;cursor:pointer">✕</button>
         </div>`).join('')
-    :'<div style="color:var(--text3);font-size:13px;padding:8px 0">Sin cargas hoy</div>';
+    :'<p style="color:var(--text3);font-size:13px;padding:8px 0">Sin cargas hoy</p>';
 
   const pl=document.getElementById('peaje-list');
   pl.innerHTML=S.today.peajes.length
     ?S.today.peajes.map((p,i)=>`
-        <div class="hist-card" style="display:flex;justify-content:space-between;align-items:center">
+        <div class="hist-card" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-bottom:8px">
           <div><div style="font-weight:700">${p.auto}</div><div style="font-size:12px;color:var(--text2)">${fmt(p.monto)} · ${p.hora}</div></div>
           <button onclick="removePeaje(${i})" style="background:none;border:none;color:var(--danger);font-size:20px;cursor:pointer">✕</button>
         </div>`).join('')
-    :'<div style="color:var(--text3);font-size:13px;padding:8px 0">Sin peajes hoy</div>';
+    :'<p style="color:var(--text3);font-size:13px;padding:8px 0">Sin peajes hoy</p>';
 
-  const allH=[...S.history,{combustible:S.today.combustible,peajes:S.today.peajes}];
-  const totC=allH.flatMap(d=>d.combustible||[]).reduce((a,c)=>a+(c.monto||0),0);
-  const totP=allH.flatMap(d=>d.peajes||[]).reduce((a,p)=>a+(p.monto||0),0);
+  const totC=S.today.combustible.reduce((a,c)=>a+c.monto,0);
+  const totP=S.today.peajes.reduce((a,p)=>a+p.monto,0);
   const rein=Math.round(totC*.2)+totP;
   document.getElementById('reintegro-card').innerHTML=`
-    <div class="stat-row"><span class="stat-lbl">Combustible mes</span><span class="stat-val">${fmt(totC)}</span></div>
-    <div class="stat-row"><span class="stat-lbl">Peajes mes</span><span class="stat-val">${fmt(totP)}</span></div>
+    <div class="stat-row"><span class="stat-lbl">Combustible hoy</span><span class="stat-val">${fmt(totC)}</span></div>
+    <div class="stat-row"><span class="stat-lbl">Peajes hoy</span><span class="stat-val">${fmt(totP)}</span></div>
     <div class="stat-row"><span class="stat-lbl">20% combustible</span><span class="stat-val">${fmt(Math.round(totC*.2))}</span></div>
     <div class="stat-row" style="border:none"><span class="stat-lbl" style="font-weight:700;color:var(--text)">Reintegro total</span><span class="stat-val gold">${fmt(rein)}</span></div>`;
 }
 
+// ── VEHICLES ──
 function renderVehicles(){
   const el=document.getElementById('veh-list');
-  if(!S.vehicles.length){el.innerHTML='<div style="text-align:center;color:var(--text3);padding:30px 0">Sin vehículos registrados</div>';return}
+  if(!S.vehicles.length){el.innerHTML='<p style="text-align:center;color:var(--text3);padding:30px 0">Sin vehículos registrados</p>';return}
   el.innerHTML=S.vehicles.map(v=>`
     <div class="veh-card ${v.id===S.activeVeh?'active-v':''}" onclick="selectVeh('${v.id}')">
-      <div class="veh-icon" style="filter:${colorFilter(v.color)}">${v.icon}</div>
-      <div class="veh-info"><div class="veh-name">${v.marca} ${v.modelo}</div><div class="veh-type">${v.tipo} · ${v.comb}</div></div>
+      <div style="font-size:34px;line-height:1;filter:${colorFilter(v.color)}">${v.icon}</div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:15px">${v.marca} ${v.modelo}</div>
+        <div style="font-size:12px;color:var(--text2)">${v.tipo} · ${v.comb}</div>
+      </div>
       ${v.id===S.activeVeh?'<span style="color:var(--gold);font-size:13px;font-weight:700">★ ACTIVO</span>':''}
       <button onclick="event.stopPropagation();deleteVeh('${v.id}')" style="background:none;border:none;color:var(--danger);font-size:18px;cursor:pointer;padding:4px">✕</button>
     </div>`).join('');
 }
 
+// ── HISTORY ──
 function renderHistory(){
   const el=document.getElementById('hist-list');
   const emp=document.getElementById('hist-empty');
@@ -751,10 +950,11 @@ function renderHistory(){
   emp.style.display='none';
   el.innerHTML=[...S.history].reverse().map((d,ri)=>{
     const idx=S.history.length-1-ri;
+    const colPkds=d.colectas?d.colectas.reduce((a,c)=>a+c.total,0):0;
     return`<div class="hist-card">
       <div class="hist-date">${d.label}</div>
       <div class="hist-gain">${fmt(d.gananciaTotal)}</div>
-      <div class="hist-meta">${d.totalE} entregados · ${d.colectas} colectas · ${d.bicis} bicis</div>
+      <div class="hist-meta">${d.totalE} entregas · ${d.colectas?d.colectas.length:0} colectas (${colPkds} pkds) · ${d.bicis} bicis</div>
       <div class="hist-actions">
         <button class="btn btn-ghost btn-sm" onclick="showHistDetail(${idx})">Ver detalle</button>
         <button class="btn btn-danger btn-sm" onclick="deleteHist(${idx})">Eliminar</button>
@@ -763,41 +963,44 @@ function renderHistory(){
   }).join('');
 }
 
+// ── STATS ──
 function renderStats(){
-  const now=new Date();const dayNum=now.getDate();
-  const sameMonth=d=>{const dd=new Date(d.iso||'2000-01-01');return dd.getMonth()===now.getMonth()&&dd.getFullYear()===now.getFullYear()};
-  const mesDays=S.history.filter(sameMonth);
-  const quiDays=mesDays.filter(d=>{const dd=new Date(d.iso);return dayNum<=15?dd.getDate()<=15:dd.getDate()>15});
-  const sumG=arr=>arr.reduce((a,d)=>a+d.gananciaTotal,0);
-  const hoy=gainT();const mes=sumG(mesDays)+hoy;const qui=sumG(quiDays)+hoy;
-  const prom=Math.round(mes/(mesDays.length+1));
+  const now=new Date();const dn=now.getDate();
+  const sm=d=>{const dd=new Date(d.iso||'');return dd.getMonth()===now.getMonth()&&dd.getFullYear()===now.getFullYear()};
+  const mes=S.history.filter(sm);
+  const qui=mes.filter(d=>{const dd=new Date(d.iso);return dn<=15?dd.getDate()<=15:dd.getDate()>15});
+  const sg=a=>a.reduce((s,d)=>s+d.gananciaTotal,0);
+  const hoy=gainT();const mesG=sg(mes)+hoy;const quiG=sg(qui)+hoy;
+  const prom=Math.round(mesG/(mes.length+1));
   document.getElementById('st-hoy').textContent=fmt(hoy);
-  document.getElementById('st-qui').textContent=fmt(qui);
-  document.getElementById('st-mes').textContent=fmt(mes);
+  document.getElementById('st-qui').textContent=fmt(quiG);
+  document.getElementById('st-mes').textContent=fmt(mesG);
   document.getElementById('st-prom').textContent=fmt(prom);
   const allD=[...S.history,{entregas:S.today.entregas,noEntregados:S.today.noEntregados}];
   const tE=allD.reduce((a,d)=>a+ZONES.reduce((s,z)=>s+(d.entregas?.[z]||0),0),0);
   const tNE=allD.reduce((a,d)=>a+(d.noEntregados||[]).reduce((s,n)=>s+(n.cant||0),0),0);
-  const tasa=tE+tNE>0?Math.round(tE/(tE+tNE)*100):0;
-  document.getElementById('st-tasa').textContent=`${tasa}%`;
+  document.getElementById('st-tasa').textContent=tE+tNE>0?Math.round(tE/(tE+tNE)*100)+'%':'—';
   ZONES.forEach(z=>document.getElementById(`st-${z}`).textContent=allD.reduce((a,d)=>a+(d.entregas?.[z]||0),0));
-  const aC=mesDays.reduce((a,d)=>a+(d.combustibleTotal||0),0)+S.today.combustible.reduce((a,c)=>a+(c.monto||0),0);
-  const aP=mesDays.reduce((a,d)=>a+(d.peajesTotal||0),0)+S.today.peajes.reduce((a,p)=>a+(p.monto||0),0);
+  const aC=mes.reduce((a,d)=>a+(d.combustibleTotal||0),0)+S.today.combustible.reduce((a,c)=>a+c.monto,0);
+  const aP=mes.reduce((a,d)=>a+(d.peajesTotal||0),0)+S.today.peajes.reduce((a,p)=>a+p.monto,0);
   document.getElementById('st-comb').textContent=fmt(aC);
   document.getElementById('st-peaj').textContent=fmt(aP);
   document.getElementById('st-rein').textContent=fmt(Math.round(aC*.2)+aP);
 }
 
+// ── RATES ──
 function renderRates(){
   ZONES.forEach(z=>{const el=document.getElementById(`r-${z}`);if(el&&!el.matches(':focus'))el.value=S.rates[z]});
 }
 
-// ─── ACTIONS ───
+// ═══════════════════════════════════════
+//  ACTIONS
+// ═══════════════════════════════════════
 function setCargados(){
   const v=parseInt(document.getElementById('inp-cargados').value)||0;
   S.today.cargados=v;
   document.getElementById('inp-cargados').blur();
-  toast(`📦 Cargados: ${v} paquetes`);renderAll();
+  toast(`📦 ${v} paquetes cargados`);renderAll();
 }
 
 function doEntrega(zone,d){
@@ -814,15 +1017,40 @@ function doBici(d){
   S.today.bicis=v;renderAll();
 }
 
-function addColecta(){
-  S.today.colectas++;
-  toast(`✅ +$10.000 | ${S.today.colectas} colecta${S.today.colectas>1?'s':''}`);renderAll();
+// ── COLECTA COUNTERS (with sound) ──
+function doColect(tipo,zone,d){
+  const v=S.today[tipo==='flex'?'curFlex':'curPart'][zone]+d;
+  if(v<0)return;
+  S.today[tipo==='flex'?'curFlex':'curPart'][zone]=v;
+  if(d>0){
+    playTap();
+    S.lastColTime=Date.now();S.lastColZone=zone;
+    if(_colTimer)clearInterval(_colTimer);
+    _colTimer=setInterval(renderColectas,1000);
+  }
+  renderAll();
 }
 
-function doColect(tipo,zone,d){
-  const v=S.today.pColectados[tipo][zone]+d;if(v<0)return;
-  S.today.pColectados[tipo][zone]=v;
-  if(d>0){S.lastColTime=Date.now();S.lastColZone=zone;if(_colTimer)clearInterval(_colTimer);_colTimer=setInterval(renderColectas,1000)}
+// ── REGISTRAR COLECTA ──
+function registrarColecta(){
+  const totalFlex=ZONES.reduce((a,z)=>a+S.today.curFlex[z],0);
+  const totalPart=ZONES.reduce((a,z)=>a+S.today.curPart[z],0);
+  const total=totalFlex+totalPart;
+  if(total===0){toast('⚠️ No hay paquetes en los contadores');return}
+
+  const num=S.today.colectas.length+1;
+  S.today.colectas.push({
+    num, total, flex:totalFlex, part:totalPart, hora:timeNow(),
+    detFlex:{...S.today.curFlex}, detPart:{...S.today.curPart}
+  });
+
+  // Reset counters
+  S.today.curFlex={caba:0,gba1:0,gba2:0,gba3:0};
+  S.today.curPart={caba:0,gba1:0,gba2:0,gba3:0};
+  S.lastColTime=null;S.lastColZone=null;
+  if(_colTimer){clearInterval(_colTimer);_colTimer=null}
+
+  toast(`✅ Colecta #${num} guardada · +$10.000`);
   renderAll();
 }
 
@@ -847,7 +1075,7 @@ function savePeaje(){
   const auto=document.getElementById('p-auto').value.trim();
   const monto=parseInt(document.getElementById('p-monto').value)||0;
   if(!auto||!monto){toast('⚠️ Completá autopista y monto');return}
-  S.today.peajes.push({auto,monto,hora:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})});
+  S.today.peajes.push({auto,monto,hora:timeNow()});
   closeModal('m-peaje');
   document.getElementById('p-auto').value='';document.getElementById('p-monto').value='';
   toast('🛣️ Peaje registrado');renderAll();
@@ -857,9 +1085,11 @@ function removeComb(i){S.today.combustible.splice(i,1);renderAll()}
 function removePeaje(i){S.today.peajes.splice(i,1);renderAll()}
 function removeNE(i){S.today.noEntregados.splice(i,1);renderAll()}
 
+// ── NO ENTREGADO ──
 function openNoEntregado(){
   _selMotivo=null;document.getElementById('ne-cant').value='';
-  document.getElementById('motivo-grid').innerHTML=MOTIVOS.map(m=>`<div class="motivo-chip" onclick="pickMotivo(this,'${m.replace(/'/g,"&#39;")}')">${m}</div>`).join('');
+  document.getElementById('motivo-grid').innerHTML=MOTIVOS.map(m=>`
+    <div class="motivo-chip" onclick="pickMotivo(this,'${m.replace(/'/g,"&#39;")}')">${m}</div>`).join('');
   openModal('m-ne');
 }
 function pickMotivo(el,m){_selMotivo=m;document.querySelectorAll('.motivo-chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel')}
@@ -867,14 +1097,18 @@ function saveNE(){
   const cant=parseInt(document.getElementById('ne-cant').value)||1;
   const zona=document.getElementById('ne-zona').value;
   if(!_selMotivo){toast('⚠️ Seleccioná un motivo');return}
-  S.today.noEntregados.push({cant,zona,motivo:_selMotivo});closeModal('m-ne');renderAll();
+  S.today.noEntregados.push({cant,zona,motivo:_selMotivo});
+  closeModal('m-ne');renderAll();
 }
 
+// ── VEHICLES ──
 function openVehicleModal(){
   _selIcon='🚚';_selColor='blanco';
   document.getElementById('v-marca').value='';document.getElementById('v-modelo').value='';
-  document.getElementById('icon-grid').innerHTML=ICONS.map(ic=>`<div class="icon-opt ${ic.e===_selIcon?'sel':''}" data-ic="${ic.e}" onclick="pickIcon(this,'${ic.e}')">${ic.e}</div>`).join('');
-  document.getElementById('color-grid').innerHTML=COLORS.map(c=>`<div class="color-dot ${c.n===_selColor?'sel':''}" style="background:${c.h}" title="${c.n}" onclick="pickColor(this,'${c.n}')"></div>`).join('');
+  document.getElementById('icon-grid').innerHTML=ICONS.map(ic=>`
+    <div class="icon-opt ${ic.e===_selIcon?'sel':''}" onclick="pickIcon(this,'${ic.e}')">${ic.e}</div>`).join('');
+  document.getElementById('color-grid').innerHTML=COLORS.map(c=>`
+    <div class="color-dot ${c.n===_selColor?'sel':''}" style="background:${c.h}" title="${c.n}" onclick="pickColor(this,'${c.n}')"></div>`).join('');
   openModal('m-veh');
 }
 function pickIcon(el,ic){_selIcon=ic;document.querySelectorAll('.icon-opt').forEach(e=>e.classList.remove('sel'));el.classList.add('sel')}
@@ -890,7 +1124,11 @@ function saveVehicle(){
   closeModal('m-veh');toast(`🚗 ${marca} ${modelo} registrado`);renderAll();
 }
 function selectVeh(id){S.activeVeh=id;toast('✅ Vehículo activo actualizado');renderAll()}
-function deleteVeh(id){S.vehicles=S.vehicles.filter(v=>v.id!==id);if(S.activeVeh===id)S.activeVeh=S.vehicles[0]?.id||null;renderAll()}
+function deleteVeh(id){
+  S.vehicles=S.vehicles.filter(v=>v.id!==id);
+  if(S.activeVeh===id)S.activeVeh=S.vehicles[0]?.id||null;
+  renderAll();
+}
 function colorFilter(name){
   return({blanco:'brightness(0) invert(1)',negro:'brightness(0)',gris:'brightness(0) invert(.5)',
     rojo:'invert(1) sepia(1) saturate(6) hue-rotate(320deg)',azul:'invert(1) sepia(1) saturate(4) hue-rotate(190deg)',
@@ -902,12 +1140,14 @@ function saveRates(){
   toast('✅ Tarifas guardadas');renderAll();
 }
 
+// ── CLOSE DAY ──
 function openCloseDay(){
   const t=S.today;
-  const canClose=t.colectas>0||t.cargados>0;
-  if(!canClose){toast('⚠️ Registrá colectas o paquetes antes de cerrar');return}
-  const totComb=t.combustible.reduce((a,c)=>a+(c.monto||0),0);
-  const totPeaj=t.peajes.reduce((a,p)=>a+(p.monto||0),0);
+  if(!S.today.colectas.length&&!S.today.cargados){toast('⚠️ Registrá colectas o paquetes primero');return}
+  const totComb=t.combustible.reduce((a,c)=>a+c.monto,0);
+  const totPeaj=t.peajes.reduce((a,p)=>a+p.monto,0);
+  const colPkds=t.colectas.reduce((a,c)=>a+c.total,0);
+
   document.getElementById('close-summary').innerHTML=`
     <div class="sum-row"><span>Fecha</span><span>${t.label}</span></div>
     <div class="sum-row"><span>Paquetes cargados</span><span>${t.cargados}</span></div>
@@ -917,7 +1157,7 @@ function openCloseDay(){
     <div class="sum-row"><span>GBA2</span><span>${t.entregas.gba2}</span></div>
     <div class="sum-row"><span>GBA3</span><span>${t.entregas.gba3}</span></div>
     <div class="sum-row"><span>Bicicletas</span><span>${t.bicis}</span></div>
-    <div class="sum-row"><span>Colectas</span><span>${t.colectas}</span></div>
+    <div class="sum-row"><span>Colectas</span><span>${t.colectas.length} (${colPkds} pkds)</span></div>
     <div class="sum-row"><span>Km recorridos</span><span>${t.kmF>t.kmI?t.kmF-t.kmI:0} km</span></div>
     <div class="sum-row"><span>Combustible</span><span>${fmt(totComb)}</span></div>
     <div class="sum-row"><span>Peajes</span><span>${fmt(totPeaj)}</span></div>
@@ -927,21 +1167,28 @@ function openCloseDay(){
 
 function confirmClose(){
   const t=S.today;
-  const totComb=t.combustible.reduce((a,c)=>a+(c.monto||0),0);
-  const totPeaj=t.peajes.reduce((a,p)=>a+(p.monto||0),0);
-  S.history.push({iso:t.iso,label:t.label,vehicleId:S.activeVeh,
-    cargados:t.cargados,entregas:{...t.entregas},noEntregados:[...t.noEntregados],
-    bicis:t.bicis,colectas:t.colectas,kmI:t.kmI,kmF:t.kmF,
+  const totComb=t.combustible.reduce((a,c)=>a+c.monto,0);
+  const totPeaj=t.peajes.reduce((a,p)=>a+p.monto,0);
+  S.history.push({
+    iso:t.iso,label:t.label,vehicleId:S.activeVeh,
+    cargados:t.cargados,entregas:{...t.entregas},
+    noEntregados:[...t.noEntregados],bicis:t.bicis,
+    colectas:[...t.colectas],
+    kmI:t.kmI,kmF:t.kmF,
     combustible:[...t.combustible],combustibleTotal:totComb,
     peajes:[...t.peajes],peajesTotal:totPeaj,
-    totalE:totE()+t.bicis,gananciaTotal:gainT()});
+    totalE:totE()+t.bicis,gananciaTotal:gainT()
+  });
   S.today=freshDay();S.lastColTime=null;S.lastColZone=null;
   if(_colTimer){clearInterval(_colTimer);_colTimer=null}
-  closeModal('m-close');toast('🎉 ¡Día cerrado!');go('s-history');renderAll();
+  closeModal('m-close');toast('🎉 ¡Día cerrado!');
+  go('s-history');renderAll();
 }
 
+// ── HISTORY DETAIL ──
 function showHistDetail(idx){
   const d=S.history[idx];
+  const colPkds=d.colectas?d.colectas.reduce((a,c)=>a+c.total,0):0;
   document.getElementById('m-hist-title').textContent=d.label;
   document.getElementById('m-hist-body').innerHTML=`
     <div class="sum-row"><span>Ganancia</span><span style="color:var(--gold);font-weight:700">${fmt(d.gananciaTotal)}</span></div>
@@ -951,15 +1198,24 @@ function showHistDetail(idx){
     <div class="sum-row"><span>GBA2</span><span>${d.entregas.gba2}</span></div>
     <div class="sum-row"><span>GBA3</span><span>${d.entregas.gba3}</span></div>
     <div class="sum-row"><span>Bicicletas</span><span>${d.bicis}</span></div>
-    <div class="sum-row"><span>Colectas</span><span>${d.colectas}</span></div>
+    <div class="sum-row"><span>Colectas</span><span>${d.colectas?d.colectas.length:0} (${colPkds} pkds)</span></div>
     <div class="sum-row"><span>Km recorridos</span><span>${d.kmF>d.kmI?d.kmF-d.kmI:0} km</span></div>
     <div class="sum-row"><span>Combustible</span><span>${fmt(d.combustibleTotal)}</span></div>
-    <div class="sum-row"><span>Peajes</span><span>${fmt(d.peajesTotal)}</span></div>`;
+    <div class="sum-row"><span>Peajes</span><span>${fmt(d.peajesTotal)}</span></div>
+    ${d.colectas&&d.colectas.length?'<div style="margin-top:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text3)">Detalle colectas</div>'+
+      d.colectas.map(c=>`<div class="sum-row" style="font-size:13px">
+        <span>Colecta #${c.num} · ${c.hora}</span><span>${c.total} pkds (F:${c.flex} P:${c.part})</span>
+      </div>`).join(''):''}`;
   openModal('m-hist');
 }
-function deleteHist(idx){if(!confirm('¿Eliminar este registro?'))return;S.history.splice(idx,1);closeModal('m-hist');renderAll()}
+function deleteHist(idx){
+  if(!confirm('¿Eliminar este registro?'))return;
+  S.history.splice(idx,1);closeModal('m-hist');renderAll();
+}
 
-// ─── NAV / MODAL ───
+// ═══════════════════════════════════════
+//  NAV & MODAL
+// ═══════════════════════════════════════
 function go(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
@@ -969,14 +1225,29 @@ function go(id){
 }
 function openModal(id){document.getElementById(id).classList.add('open')}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
-document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+document.querySelectorAll('.overlay').forEach(o=>
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
 
-let _tt;
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),2400)}
+// ═══════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),2400);
+}
 
-// ─── INIT ───
-load();renderAll();
-setInterval(()=>{if(document.getElementById('s-colectas').classList.contains('active')&&S.lastColTime)renderColectas()},1000);
+// ═══════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════
+load();
+renderAll();
+
+// Live timer for colectas screen
+setInterval(()=>{
+  if(document.getElementById('s-colectas').classList.contains('active')&&S.lastColTime)
+    renderColectas();
+},1000);
 </script>
 </body>
 </html>
