@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#080c10">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080c10" id="meta-theme">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ML Chofer">
@@ -11,357 +11,274 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ══════════════════════════════════════
-   TOKENS
-══════════════════════════════════════ */
-:root{
-  --bg:#080c10; --bg2:#0e1318;
-  --surface:#131920; --surface2:#1a2330; --surface3:#202d3d;
-  --border:#1e2d3d; --border2:#263547;
-  --text:#e8edf2; --text2:#6b8299; --text3:#3d5166;
-  --gold:#f5c842; --gold2:#e6ad18;
-  --caba:#f5c842; --gba1:#22c55e; --gba2:#f97316; --gba3:#ef4444;
-  --ok:#22c55e; --danger:#ef4444; --info:#3b82f6;
-  --r:12px; --r-sm:8px; --r-lg:18px;
+/* ══ TOKENS ══ */
+:root,[data-theme="dark"]{
+  --bg:#080c10;--bg2:#0e1318;
+  --s1:#131920;--s2:#1a2330;--s3:#202d3d;
+  --b1:#1e2d3d;--b2:#263547;
+  --t1:#e8edf2;--t2:#6b8299;--t3:#3d5166;
+  --gold:#f5c842;--dot:#1a2a3a;--mtc:#080c10;
+}
+[data-theme="light"]{
+  --bg:#f0f2f5;--bg2:#ffffff;
+  --s1:#ffffff;--s2:#f5f7fa;--s3:#e8ecf0;
+  --b1:#dde2e8;--b2:#c8d0da;
+  --t1:#0d1117;--t2:#4a5568;--t3:#8a96a3;
+  --gold:#c9960a;--dot:#d4d9e0;--mtc:#f0f2f5;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{
-  font-family:'Archivo',sans-serif;background:var(--bg);color:var(--text);
-  min-height:100vh;overflow-x:hidden;padding-bottom:72px;
-  background-image:radial-gradient(circle,#1a2a3a 1px,transparent 1px);
+  font-family:'Archivo',sans-serif;background:var(--bg);color:var(--t1);
+  min-height:100vh;overflow-x:hidden;padding-bottom:76px;
+  background-image:radial-gradient(circle,var(--dot) 1px,transparent 1px);
   background-size:28px 28px;
 }
-
 /* ══ NAV ══ */
 #nav{
   position:fixed;bottom:0;left:0;right:0;z-index:200;
-  background:rgba(8,12,16,.96);backdrop-filter:blur(16px);
-  border-top:1px solid var(--border);display:flex;
-  padding:6px 0 max(6px,env(safe-area-inset-bottom));
+  background:rgba(8,12,16,.96);backdrop-filter:blur(18px);
+  border-top:1px solid var(--b1);display:flex;
+  padding:6px 0 max(8px,env(safe-area-inset-bottom));
 }
-.nav-btn{
+[data-theme="light"] #nav{background:rgba(240,242,245,.97)}
+.nb{
   flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
-  background:none;border:none;color:var(--text3);cursor:pointer;
-  font-size:9px;font-family:'Archivo',sans-serif;font-weight:600;
-  letter-spacing:.5px;text-transform:uppercase;padding:4px 2px;transition:color .2s;
+  background:none;border:none;color:var(--t3);cursor:pointer;
+  font-size:9px;font-family:'Archivo',sans-serif;font-weight:700;
+  letter-spacing:.6px;text-transform:uppercase;padding:4px 2px;transition:color .18s;
 }
-.nav-btn svg{width:20px;height:20px}
-.nav-btn.active{color:var(--gold)}
-
+.nb svg{width:20px;height:20px;stroke-width:2}
+.nb.on{color:var(--gold)}
 /* ══ SCREENS ══ */
-.screen{display:none;padding:16px 14px;max-width:480px;margin:0 auto}
-.screen.active{display:block}
-
+.scr{display:none;padding:16px 14px 8px;max-width:480px;margin:0 auto}
+.scr.on{display:block}
 /* ══ TYPE ══ */
-.page-title{font-family:'Archivo Black',sans-serif;font-size:28px;letter-spacing:-.5px;margin-bottom:2px}
-.page-sub{font-size:12px;color:var(--text2);margin-bottom:18px;letter-spacing:.3px}
-.section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text3);margin:18px 0 8px}
-
-/* ══ CARDS ══ */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin-bottom:10px}
-.card-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.8px;color:var(--text3);margin-bottom:8px}
-
-/* HERO */
+.ptitle{font-family:'Archivo Black',sans-serif;font-size:28px;letter-spacing:-.5px;margin-bottom:2px}
+.psub{font-size:12px;color:var(--t2);margin-bottom:18px}
+.slabel{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--t3);margin:20px 0 8px}
+/* ══ CARD ══ */
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:18px;padding:16px;margin-bottom:10px}
+/* ══ HERO ══ */
 .hero{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  background:var(--s1);border:1px solid var(--b1);border-radius:18px;
   padding:20px 18px 18px;margin-bottom:10px;position:relative;overflow:hidden;
 }
 .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--gold),var(--gba2),var(--gba3))}
-.hero-eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--text3);margin-bottom:6px}
-.hero-row{display:flex;align-items:center;gap:10px}
-.hero-amount{font-family:'Archivo Black',sans-serif;font-size:52px;line-height:1;color:var(--gold);letter-spacing:-2px;flex:1}
-.hero-meta{font-size:12px;color:var(--text2);margin-top:6px}
-.eye-btn{background:none;border:none;cursor:pointer;color:var(--text3);padding:4px;flex:none;transition:color .2s}
-.eye-btn:hover{color:var(--gold)}
-
-/* PKT ROW */
-.pkt-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
-.pkt-cell{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 10px;text-align:center}
-.pkt-cell-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:6px}
-.pkt-cell-val{font-family:'Archivo Black',sans-serif;font-size:32px;line-height:1;color:var(--text)}
-.pkt-cell-val.gold{color:var(--gold)}
-.pkt-cell-val.green{color:var(--ok)}
-.pkt-cell-val.red{color:var(--danger)}
-
-/* CARGADOS */
-.cargados-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
-  padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;
-}
-
-/* COUNTER ROW */
-.counter-row{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
-  display:flex;align-items:center;padding:12px 14px;margin-bottom:8px;gap:12px;
-}
-.counter-row-val{font-family:'Archivo Black',sans-serif;font-size:36px;color:var(--text);flex:1;text-align:center;line-height:1}
-.counter-row-btns{display:flex;gap:8px;flex:none;align-items:center}
-.cbtn{
-  width:48px;height:48px;border-radius:50%;border:none;font-size:24px;font-weight:900;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  transition:transform .1s,filter .15s;
-}
-.cbtn:active{transform:scale(.88);filter:brightness(.75)}
-.cbtn-minus{background:var(--surface3);color:var(--text2)}
-.cbtn-plus{background:var(--gold);color:#000}
-.cbtn-sm{width:42px;height:42px;font-size:20px}
-
-/* PILLS */
-.pill{display:inline-flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.pill-caba{background:var(--caba);color:#000}
-.pill-gba1{background:var(--gba1);color:#000}
-.pill-gba2{background:var(--gba2);color:#000}
-.pill-gba3{background:var(--gba3);color:#fff}
-
-/* BUTTONS */
-.btn{
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  width:100%;padding:15px;border-radius:var(--r);border:none;cursor:pointer;
-  font-family:'Archivo',sans-serif;font-size:14px;font-weight:700;
-  letter-spacing:.3px;transition:transform .1s,filter .15s;
-}
-.btn:active{transform:scale(.98);filter:brightness(.85)}
-.btn-gold{background:var(--gold);color:#000}
-.btn-ok{background:var(--ok);color:#000}
-.btn-danger{background:var(--danger);color:#fff}
-.btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border2)}
-.btn-info{background:var(--info);color:#fff}
-.btn-sm{padding:10px 16px;font-size:13px;width:auto;display:inline-flex;border-radius:var(--r-sm)}
-.btn-disabled{opacity:.35;pointer-events:none}
-
-/* INPUTS */
-.inp-group{margin-bottom:14px}
-.inp-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:6px;display:block}
-.inp{
-  width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r-sm);
-  color:var(--text);font-family:'Archivo',sans-serif;font-size:15px;padding:12px 14px;outline:none;
-  transition:border-color .2s;
-}
+  background:linear-gradient(90deg,#f5c842,#f97316,#ef4444)}
+.h-eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--t3);margin-bottom:6px}
+.h-row{display:flex;align-items:center;gap:8px}
+.h-amt{font-family:'Archivo Black',sans-serif;font-size:52px;line-height:1;color:var(--gold);letter-spacing:-2px;flex:1;transition:font-size .15s,letter-spacing .15s}
+.h-meta{font-size:12px;color:var(--t2);margin-top:6px}
+.eye-btn{background:none;border:none;cursor:pointer;color:var(--t3);padding:4px;flex:none}
+.eye-btn:active{color:var(--gold)}
+/* ══ PKT GRID ══ */
+.pkt-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.pkt-c{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:12px 8px;text-align:center}
+.pkt-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--t3);margin-bottom:5px}
+.pkt-v{font-family:'Archivo Black',sans-serif;font-size:32px;line-height:1}
+/* ══ CARGADOS ══ */
+.carg-row{background:var(--s1);border:1px solid var(--b1);border-radius:18px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+/* ══ STRIP ══ */
+.strip{display:flex;gap:8px;margin-bottom:10px}
+.strip-c{flex:1;background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;transition:border-color .15s}
+.strip-c:active{border-color:var(--gold)}
+.strip-v{font-family:'Archivo Black',sans-serif;font-size:30px;line-height:1}
+.strip-l{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--t3);margin-top:4px}
+/* ══ ZONE ROW ══ */
+.zrow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b1)}
+.zrow:last-child{border-bottom:none}
+.zv{font-family:'Archivo Black',sans-serif;font-size:22px}
+.ze{font-size:12px;color:var(--t2)}
+/* ══ COUNTER ══ */
+.ctr{background:var(--s1);border:1px solid var(--b1);border-radius:12px;display:flex;align-items:center;padding:11px 14px;margin-bottom:8px;gap:12px}
+.ctr-v{font-family:'Archivo Black',sans-serif;font-size:36px;color:var(--t1);flex:1;text-align:center;line-height:1}
+.ctr-btns{display:flex;gap:8px;align-items:center;flex:none}
+.cb{width:48px;height:48px;border-radius:50%;border:none;font-size:24px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .08s,filter .12s}
+.cb:active{transform:scale(.86);filter:brightness(.72)}
+.cb-m{background:var(--s3);color:var(--t2)}
+.cb-p{background:var(--gold);color:#000}
+.cb-sm{width:42px;height:42px;font-size:20px}
+/* ══ PILLS ══ */
+.pill{display:inline-flex;align-items:center;justify-content:center;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.pc{background:#f5c842;color:#000}.pg{background:#22c55e;color:#000}.po{background:#f97316;color:#000}.pr{background:#ef4444;color:#fff}
+/* ══ BUTTONS ══ */
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:15px;border-radius:12px;border:none;cursor:pointer;font-family:'Archivo',sans-serif;font-size:14px;font-weight:700;letter-spacing:.3px;transition:transform .08s,filter .12s}
+.btn:active{transform:scale(.97);filter:brightness(.82)}
+.btn-g{background:var(--gold);color:#000}
+.btn-ok{background:#22c55e;color:#000}
+.btn-d{background:#ef4444;color:#fff}
+.btn-gh{background:var(--s2);color:var(--t1);border:1px solid var(--b2)}
+.btn-sm{padding:10px 16px;font-size:13px;width:auto;display:inline-flex;border-radius:8px}
+.btn-off{opacity:.35;pointer-events:none}
+/* ══ INPUTS ══ */
+.ig{margin-bottom:14px}
+.il{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--t3);margin-bottom:6px;display:block}
+.inp{width:100%;background:var(--s2);border:1px solid var(--b2);border-radius:8px;color:var(--t1);font-family:'Archivo',sans-serif;font-size:15px;padding:12px 14px;outline:none;transition:border-color .18s}
 .inp:focus{border-color:var(--gold)}
 select.inp{appearance:none}
-
-/* MODALS */
-.overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.82);align-items:flex-end;justify-content:center}
-.overlay.open{display:flex}
-.modal{
-  background:var(--bg2);border:1px solid var(--border);border-radius:22px 22px 0 0;
-  width:100%;max-width:480px;max-height:88vh;overflow-y:auto;
-  padding:0 18px max(22px,env(safe-area-inset-bottom));
-  animation:slideUp .22s cubic-bezier(.22,.61,.36,1);
-}
-.modal-drag{width:40px;height:4px;background:var(--border2);border-radius:2px;margin:14px auto 18px}
-.modal-title{font-family:'Archivo Black',sans-serif;font-size:22px;color:var(--gold);margin-bottom:18px;letter-spacing:-.3px}
-@keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:none;opacity:1}}
-
-/* TOAST */
-#toast{
-  position:fixed;top:18px;left:50%;transform:translateX(-50%);
-  background:var(--surface2);border:1px solid var(--border2);
-  color:var(--text);padding:11px 22px;border-radius:40px;
-  font-size:13px;font-weight:700;z-index:400;
-  opacity:0;transition:opacity .28s;pointer-events:none;
-  white-space:nowrap;max-width:90vw;letter-spacing:.2px;
-}
-#toast.show{opacity:1}
-
-/* COLECTA SCREEN */
-.colecta-big{
-  font-family:'Archivo Black',sans-serif;font-size:108px;line-height:1;color:var(--gold);
-  text-align:center;letter-spacing:-4px;text-shadow:0 0 60px rgba(245,200,66,.2);
-}
-.last-pkg{text-align:center;font-size:16px;color:var(--text2);margin:4px 0 16px}
-
-/* COLECTA HISTORY ITEM */
-.col-hist-item{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
-  padding:13px 16px;margin-bottom:8px;
-}
-.col-hist-title{font-family:'Archivo Black',sans-serif;font-size:15px;color:var(--gold);margin-bottom:4px}
-.col-hist-row{font-size:12px;color:var(--text2);margin-top:2px}
-.col-hist-row span{color:var(--text);font-weight:600}
-
-/* ZONE BREAKDOWN */
-.zone-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
-.zone-row:last-child{border-bottom:none}
-.zone-row-val{font-family:'Archivo Black',sans-serif;font-size:22px}
-.zone-row-earn{font-size:12px;color:var(--text2)}
-
-/* STRIP */
-.strip-row{display:flex;gap:8px;margin-bottom:10px}
-.strip-cell{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 10px;text-align:center;cursor:pointer}
-.strip-cell:active{border-color:var(--gold)}
-.strip-val{font-family:'Archivo Black',sans-serif;font-size:30px;line-height:1}
-.strip-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-top:4px}
-
-/* HISTORY */
-.hist-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;margin-bottom:10px}
-.hist-date{font-size:11px;color:var(--text3);margin-bottom:4px}
-.hist-gain{font-family:'Archivo Black',sans-serif;font-size:30px;color:var(--gold);letter-spacing:-1px}
-.hist-meta{font-size:12px;color:var(--text2);margin-top:3px}
-.hist-actions{display:flex;gap:8px;margin-top:12px}
-
-/* VEHICLE */
-.veh-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
-  padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;
-}
-.veh-card.active-v{border-color:var(--gold)}
-
-/* PICKERS */
-.icon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
-.icon-opt{background:var(--surface2);border:2px solid var(--border2);border-radius:var(--r-sm);padding:10px 4px;text-align:center;font-size:26px;cursor:pointer;transition:border-color .15s}
-.icon-opt.sel{border-color:var(--gold)}
-.color-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.color-dot{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:border-color .15s,transform .1s}
-.color-dot.sel{border-color:var(--gold);transform:scale(1.15)}
-
-/* MOTIVOS */
-.motivo-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
-.motivo-chip{
-  background:var(--surface2);border:1.5px solid var(--border2);border-radius:var(--r-sm);
-  padding:10px 8px;text-align:center;font-size:12px;cursor:pointer;
-  color:var(--text2);transition:all .15s;line-height:1.3;
-}
-.motivo-chip.sel{border-color:var(--gold);color:var(--gold);background:rgba(245,200,66,.07)}
-
-/* STATS */
-.stat-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border)}
-.stat-row:last-child{border-bottom:none}
-.stat-lbl{font-size:13px;color:var(--text2)}
-.stat-val{font-family:'Archivo Black',sans-serif;font-size:20px;color:var(--text)}
-.stat-val.gold{color:var(--gold)}
-
-/* RATES */
-.rate-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-
-/* SUMMARY */
-.sum-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--text2)}
-.sum-row span:last-child{color:var(--text);font-weight:600}
-.sum-total{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-family:'Archivo Black',sans-serif;font-size:20px}
-.sum-total span:last-child{color:var(--gold)}
-
-/* NE */
-.ne-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
-.ne-body{flex:1}
-
-/* ABOUT */
-.about-logo{font-family:'Archivo Black',sans-serif;font-size:52px;letter-spacing:-2px;color:var(--gold);text-align:center;margin:28px 0 6px}
-
-/* GRID2 */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-
-/* SCROLLBAR */
+/* ══ MODAL ══ */
+.ov{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.84);align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--b1);border-radius:22px 22px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:0 18px max(24px,env(safe-area-inset-bottom));animation:su .22s cubic-bezier(.22,.61,.36,1)}
+.m-drag{width:40px;height:4px;background:var(--b2);border-radius:2px;margin:14px auto 18px}
+.m-title{font-family:'Archivo Black',sans-serif;font-size:22px;color:var(--gold);margin-bottom:18px;letter-spacing:-.3px}
+@keyframes su{from{transform:translateY(50px);opacity:0}to{transform:none;opacity:1}}
+/* ══ TOAST ══ */
+#toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:var(--s2);border:1px solid var(--b2);color:var(--t1);padding:11px 22px;border-radius:40px;font-size:13px;font-weight:700;z-index:500;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;max-width:92vw;letter-spacing:.2px}
+#toast.on{opacity:1}
+/* ══ COLECTA ══ */
+.col-big{font-family:'Archivo Black',sans-serif;font-size:108px;line-height:1;color:var(--gold);text-align:center;letter-spacing:-4px;text-shadow:0 0 60px rgba(245,200,66,.18);margin:6px 0 4px}
+.col-last{text-align:center;font-size:16px;color:var(--t2);margin-bottom:16px;min-height:26px}
+/* ══ COLECTA HIST CARD ══ */
+.chc{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:14px;margin-bottom:10px}
+.chc-title{font-family:'Archivo Black',sans-serif;font-size:14px;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.chc-line{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px;color:var(--t2)}
+.chc-line:last-child{margin-bottom:0}
+.chc-qty{font-family:'Archivo Black',sans-serif;font-size:18px;color:var(--t1);min-width:28px;text-align:right}
+.chc-type{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--t3);min-width:32px}
+/* ══ NE ══ */
+.ne-row{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+/* ══ HIST ══ */
+.hc{background:var(--s1);border:1px solid var(--b1);border-radius:18px;padding:14px;margin-bottom:10px}
+.hc-date{font-size:11px;color:var(--t3);margin-bottom:4px}
+.hc-g{font-family:'Archivo Black',sans-serif;font-size:30px;color:var(--gold);letter-spacing:-1px}
+.hc-m{font-size:12px;color:var(--t2);margin-top:3px}
+/* ══ STAT ══ */
+.sr{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--b1)}
+.sr:last-child{border-bottom:none}
+.sl{font-size:13px;color:var(--t2)}
+.sv{font-family:'Archivo Black',sans-serif;font-size:20px;color:var(--t1)}
+.sv.g{color:var(--gold)}
+/* ══ SUMMARY ══ */
+.smr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b1);font-size:14px;color:var(--t2)}
+.smr span:last-child{color:var(--t1);font-weight:600}
+.smr-tot{display:flex;justify-content:space-between;padding:14px 0;font-family:'Archivo Black',sans-serif;font-size:20px}
+.smr-tot span:last-child{color:var(--gold)}
+/* ══ VEH ══ */
+.vc{background:var(--s1);border:1px solid var(--b1);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer}
+.vc.act{border-color:var(--gold)}
+/* ══ PICKERS ══ */
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.iopt{background:var(--s2);border:2px solid var(--b2);border-radius:8px;padding:10px 4px;text-align:center;font-size:26px;cursor:pointer;transition:border-color .15s}
+.iopt.sel{border-color:var(--gold)}
+.cgrid{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.cdot{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:border-color .15s,transform .1s}
+.cdot.sel{border-color:var(--gold);transform:scale(1.15)}
+/* ══ MOTIVOS ══ */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
+.mc{background:var(--s2);border:1.5px solid var(--b2);border-radius:8px;padding:10px 8px;text-align:center;font-size:12px;cursor:pointer;color:var(--t2);line-height:1.3}
+.mc.sel{border-color:var(--gold);color:var(--gold);background:rgba(245,200,66,.07)}
+/* ══ CONFIG ══ */
+.cfg-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--b1)}
+.cfg-row:last-child{border-bottom:none}
+.cfg-lbl{font-size:14px;font-weight:600}
+.cfg-sub{font-size:12px;color:var(--t2);margin-top:2px}
+.tog{position:relative;width:50px;height:28px;flex:none}
+.tog input{opacity:0;width:0;height:0}
+.tog-tr{position:absolute;inset:0;background:var(--s3);border-radius:14px;cursor:pointer;transition:background .2s}
+.tog input:checked+.tog-tr{background:var(--gold)}
+.tog-tr::after{content:'';position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:3px;left:3px;transition:transform .2s}
+.tog input:checked+.tog-tr::after{transform:translateX(22px)}
+.th-opts{display:flex;gap:8px;margin-top:8px}
+.th-opt{flex:1;padding:10px 6px;border-radius:8px;border:2px solid var(--b2);background:var(--s2);text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:var(--t2)}
+.th-opt.sel{border-color:var(--gold);color:var(--gold);background:rgba(245,200,66,.07)}
+/* ══ MISC ══ */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rate-r{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.about-lg{font-family:'Archivo Black',sans-serif;font-size:52px;letter-spacing:-2px;color:var(--gold);text-align:center;margin:28px 0 6px}
 ::-webkit-scrollbar{width:3px}
-::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
 </style>
 </head>
 <body>
 <div id="toast"></div>
 
 <!-- ████ INICIO ████ -->
-<div id="s-home" class="screen active">
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+<div id="s-home" class="scr on">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
     <div>
-      <div class="page-title">HOY</div>
-      <div class="page-sub" id="h-date">—</div>
+      <div class="ptitle">HOY</div>
+      <div class="psub" id="h-date" style="margin-bottom:0">—</div>
     </div>
-    <div style="text-align:right;cursor:pointer" onclick="go('s-vehicles')">
-      <div style="font-size:32px;line-height:1" id="h-veh-icon">🚚</div>
-      <div style="font-size:10px;color:var(--text3);margin-top:2px" id="h-veh-name">Sin vehículo</div>
+    <div style="text-align:right;cursor:pointer" onclick="go('s-veh')">
+      <div style="font-size:32px;line-height:1" id="h-vi">🚚</div>
+      <div style="font-size:10px;color:var(--t3);margin-top:2px" id="h-vn">Sin vehículo</div>
     </div>
   </div>
 
-  <!-- 1. GANANCIA -->
+  <!-- HERO ganancia -->
   <div class="hero">
-    <div class="hero-eyebrow">Ganancia del día</div>
-    <div class="hero-row">
-      <div class="hero-amount" id="h-ganancia">$0</div>
-      <button class="eye-btn" onclick="toggleEye()" id="eye-btn" title="Mostrar/ocultar">
-        <svg id="eye-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-          <circle cx="12" cy="12" r="3"/>
+    <div class="h-eyebrow">Ganancia del día</div>
+    <div class="h-row">
+      <div class="h-amt" id="h-g">$0</div>
+      <button class="eye-btn" onclick="toggleEye()">
+        <svg id="eye-i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
         </svg>
       </button>
     </div>
-    <div class="hero-meta" id="h-ganancia-meta">0 entregas · 0 colectas · 0 bicis</div>
+    <div class="h-meta" id="h-gm">0 entregas · 0 colectas · 0 bicis</div>
   </div>
 
-  <!-- 2. CARGADOS -->
-  <div class="cargados-card">
-    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.8px;color:var(--text3);white-space:nowrap">Cargados hoy</div>
-    <input type="number" class="inp" id="inp-cargados" placeholder="Ej: 64"
-      style="flex:1;padding:10px 12px;font-size:16px;font-weight:700" inputmode="numeric">
-    <button class="btn btn-gold btn-sm" onclick="setCargados()">OK</button>
+  <!-- CARGADOS -->
+  <div class="carg-row">
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.8px;color:var(--t3);white-space:nowrap">Cargados hoy</div>
+    <input type="number" class="inp" id="i-carg" placeholder="Ej: 64" style="flex:1;padding:10px 12px;font-size:16px;font-weight:700" inputmode="numeric">
+    <button class="btn btn-g btn-sm" onclick="setCargados()">OK</button>
   </div>
 
-  <!-- 3-4-5 -->
-  <div class="pkt-row">
-    <div class="pkt-cell">
-      <div class="pkt-cell-label">Entregados</div>
-      <div class="pkt-cell-val green" id="h-entregados">0</div>
-    </div>
-    <div class="pkt-cell">
-      <div class="pkt-cell-label">Restantes</div>
-      <div class="pkt-cell-val" id="h-restantes">0</div>
-    </div>
-    <div class="pkt-cell">
-      <div class="pkt-cell-label">Cargados</div>
-      <div class="pkt-cell-val gold" id="h-cargados">0</div>
-    </div>
+  <!-- PKT GRID -->
+  <div class="pkt-g">
+    <div class="pkt-c"><div class="pkt-lbl">Entregados</div><div class="pkt-v" id="h-e" style="color:#22c55e">0</div></div>
+    <div class="pkt-c"><div class="pkt-lbl">Restantes</div><div class="pkt-v" id="h-r">0</div></div>
+    <div class="pkt-c"><div class="pkt-lbl">Cargados</div><div class="pkt-v" id="h-c" style="color:var(--gold)">0</div></div>
   </div>
 
-  <!-- COLECTAS + BICIS -->
-  <div class="strip-row">
-    <div class="strip-cell" onclick="go('s-colectas')">
-      <div class="strip-val" style="color:var(--info)" id="h-colectas">0</div>
-      <div class="strip-lbl">Colectas</div>
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="strip-c" onclick="go('s-col')">
+      <div class="strip-v" style="color:#3b82f6" id="h-col">0</div>
+      <div class="strip-l">Colectas</div>
     </div>
-    <div class="strip-cell" onclick="go('s-entregas')">
-      <div class="strip-val" style="color:var(--gba2)" id="h-bicis">0</div>
-      <div class="strip-lbl">Bicicletas</div>
+    <div class="strip-c" onclick="go('s-ent')">
+      <div class="strip-v" style="color:#f97316" id="h-bic">0</div>
+      <div class="strip-l">Bicicletas</div>
     </div>
   </div>
 
   <!-- ZONA BREAKDOWN -->
-  <div class="card">
-    <div class="card-label">Entregas por zona</div>
-    <div class="zone-row"><span class="pill pill-caba">CABA</span><div style="text-align:right"><div class="zone-row-val" id="hbr-caba">0</div><div class="zone-row-earn" id="hbr-caba-e">$0</div></div></div>
-    <div class="zone-row"><span class="pill pill-gba1">GBA1</span><div style="text-align:right"><div class="zone-row-val" id="hbr-gba1">0</div><div class="zone-row-earn" id="hbr-gba1-e">$0</div></div></div>
-    <div class="zone-row"><span class="pill pill-gba2">GBA2</span><div style="text-align:right"><div class="zone-row-val" id="hbr-gba2">0</div><div class="zone-row-earn" id="hbr-gba2-e">$0</div></div></div>
-    <div class="zone-row"><span class="pill pill-gba3">GBA3</span><div style="text-align:right"><div class="zone-row-val" id="hbr-gba3">0</div><div class="zone-row-earn" id="hbr-gba3-e">$0</div></div></div>
+  <div class="card" style="padding:14px 16px">
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.8px;color:var(--t3);margin-bottom:6px">Entregas por zona</div>
+    <div class="zrow"><span class="pill pc">CABA</span><div style="text-align:right"><div class="zv" id="z-c">0</div><div class="ze" id="z-ce">$0</div></div></div>
+    <div class="zrow"><span class="pill pg">GBA1</span><div style="text-align:right"><div class="zv" id="z-g1">0</div><div class="ze" id="z-g1e">$0</div></div></div>
+    <div class="zrow"><span class="pill po">GBA2</span><div style="text-align:right"><div class="zv" id="z-g2">0</div><div class="ze" id="z-g2e">$0</div></div></div>
+    <div class="zrow"><span class="pill pr">GBA3</span><div style="text-align:right"><div class="zv" id="z-g3">0</div><div class="ze" id="z-g3e">$0</div></div></div>
   </div>
 
-  <button class="btn btn-danger" id="btn-close-day" onclick="openCloseDay()" style="margin-top:4px">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+  <button class="btn btn-d" id="btn-cd" onclick="openCloseDay()" style="margin-top:4px">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
     Cerrar día
   </button>
 </div>
 
 <!-- ████ ENTREGAS ████ -->
-<div id="s-entregas" class="screen">
-  <div class="page-title">Entregas</div>
-  <div class="page-sub">Tocá +1 / −1 para registrar</div>
-
-  <div class="section-label">Por zona</div>
-  <div id="zone-counters"></div>
-
-  <div class="section-label" style="margin-top:20px">Bicicletas</div>
-  <div class="counter-row">
+<div id="s-ent" class="scr">
+  <div class="ptitle">Entregas</div>
+  <div class="psub">Tocá +1 / −1 para registrar</div>
+  <div class="slabel" style="margin-top:0">Por zona</div>
+  <div id="zctr"></div>
+  <div class="slabel">Bicicletas</div>
+  <div class="ctr">
     <span style="font-size:26px">🚲</span>
-    <div style="flex:1">
-      <div style="font-weight:700;font-size:13px">Bicicletas</div>
-      <div style="font-size:11px;color:var(--text2)">$5.000 c/u · cuenta como paquete</div>
-    </div>
-    <div class="counter-row-btns">
-      <button class="cbtn cbtn-minus" ontouchstart="" onclick="doBici(-1)">−</button>
-      <div class="counter-row-val" id="cnt-bicis" style="color:var(--gba2);min-width:44px">0</div>
-      <button class="cbtn cbtn-plus" ontouchstart="" onclick="doBici(1)">+</button>
+    <div style="flex:1"><div style="font-weight:700;font-size:13px">Bicicletas</div><div style="font-size:11px;color:var(--t2)">$5.000 c/u · cuenta como paquete</div></div>
+    <div class="ctr-btns">
+      <button class="cb cb-m" ontouchstart="" onclick="doBici(-1)">−</button>
+      <div class="ctr-v" id="cnt-b" style="color:#f97316;min-width:44px">0</div>
+      <button class="cb cb-p" ontouchstart="" onclick="doBici(1)">+</button>
     </div>
   </div>
-
-  <div class="section-label" style="margin-top:20px">No entregados</div>
-  <button class="btn btn-ghost" onclick="openNoEntregado()" style="margin-bottom:10px">
+  <div class="slabel">No entregados</div>
+  <button class="btn btn-gh" onclick="openNE()" style="margin-bottom:10px">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     Registrar no entregado
   </button>
@@ -369,72 +286,58 @@ select.inp{appearance:none}
 </div>
 
 <!-- ████ COLECTAS ████ -->
-<div id="s-colectas" class="screen">
-  <div class="page-title">Colectas</div>
-  <div class="page-sub" id="col-sub">0 colectas guardadas</div>
-
-  <!-- BIG TOTAL -->
-  <div class="colecta-big" id="big-colectados">0</div>
-  <div class="last-pkg" id="last-pkg"><span style="color:var(--text3)">— sin paquetes aún —</span></div>
-
-  <!-- FLEX -->
-  <div class="section-label">FLEX</div>
+<div id="s-col" class="scr">
+  <div class="ptitle">Colectas</div>
+  <div class="psub" id="col-sub">0 colectas guardadas</div>
+  <div class="col-big" id="col-big">0</div>
+  <div class="col-last" id="col-last"><span style="color:var(--t3)">— sin paquetes aún —</span></div>
+  <div class="slabel" style="margin-top:4px">FLEX</div>
   <div id="col-flex"></div>
-
-  <!-- PARTICULAR -->
-  <div class="section-label">PARTICULAR</div>
+  <div class="slabel">PARTICULAR</div>
   <div id="col-part"></div>
-
-  <!-- REGISTRAR COLECTA -->
-  <button class="btn btn-ok" onclick="registrarColecta()" style="margin-top:12px;margin-bottom:20px">
+  <button class="btn btn-ok" onclick="regColecta()" style="margin-top:12px;margin-bottom:24px">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
     Registrar colecta
   </button>
-
-  <!-- HISTORIAL COLECTAS DEL DÍA -->
-  <div id="colectas-hist"></div>
+  <div id="col-hist"></div>
 </div>
 
 <!-- ████ COMBUSTIBLE ████ -->
-<div id="s-combustible" class="screen">
-  <div class="page-title">Combustible</div>
-  <div class="page-sub">Km, cargas y peajes</div>
-
-  <div class="section-label">Kilometraje del día</div>
+<div id="s-comb" class="scr">
+  <div class="ptitle">Combustible</div>
+  <div class="psub">Km, cargas y peajes</div>
+  <div class="slabel" style="margin-top:0">Kilometraje del día</div>
   <div class="card">
-    <div class="grid2" style="margin-bottom:12px">
-      <div><label class="inp-label">Km inicial</label><input type="number" class="inp" id="km-i" inputmode="numeric" placeholder="128500"></div>
-      <div><label class="inp-label">Km final</label><input type="number" class="inp" id="km-f" inputmode="numeric" placeholder="128850"></div>
+    <div class="g2" style="margin-bottom:12px">
+      <div><label class="il">Km inicial</label><input type="number" class="inp" id="km-i" inputmode="numeric" placeholder="128500"></div>
+      <div><label class="il">Km final</label><input type="number" class="inp" id="km-f" inputmode="numeric" placeholder="128850"></div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between">
-      <span style="font-family:'Archivo Black';font-size:28px;color:var(--gold)" id="km-rec">0 km</span>
-      <button class="btn btn-gold btn-sm" onclick="saveKm()">Guardar</button>
+      <span style="font-family:'Archivo Black';font-size:28px;color:var(--gold)" id="km-r">0 km</span>
+      <button class="btn btn-g btn-sm" onclick="saveKm()">Guardar</button>
     </div>
   </div>
-
-  <div class="section-label">Cargas de combustible</div>
-  <button class="btn btn-ghost" onclick="openModal('m-comb')" style="margin-bottom:10px">
+  <div class="slabel">Cargas de combustible</div>
+  <button class="btn btn-gh" onclick="openM('m-comb')" style="margin-bottom:10px">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     Nueva carga
   </button>
   <div id="comb-list"></div>
-
-  <div class="section-label">Peajes</div>
-  <button class="btn btn-ghost" onclick="openModal('m-peaje')" style="margin-bottom:10px">
+  <div class="slabel">Peajes</div>
+  <button class="btn btn-gh" onclick="openM('m-peaje')" style="margin-bottom:10px">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     Nuevo peaje
   </button>
   <div id="peaje-list"></div>
-
-  <div class="section-label">Reintegro estimado (mes)</div>
-  <div class="card" id="reintegro-card"></div>
+  <div class="slabel">Reintegro estimado</div>
+  <div class="card" id="reint-card"></div>
 </div>
 
 <!-- ████ VEHÍCULOS ████ -->
-<div id="s-vehicles" class="screen">
-  <div class="page-title">Vehículos</div>
-  <div class="page-sub">Seleccioná tu vehículo activo</div>
-  <button class="btn btn-gold" onclick="openVehicleModal()" style="margin-bottom:14px">
+<div id="s-veh" class="scr">
+  <div class="ptitle">Vehículos</div>
+  <div class="psub">Seleccioná tu vehículo activo</div>
+  <button class="btn btn-g" onclick="openVeh()" style="margin-bottom:14px">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     Agregar vehículo
   </button>
@@ -442,66 +345,82 @@ select.inp{appearance:none}
 </div>
 
 <!-- ████ HISTORIAL ████ -->
-<div id="s-history" class="screen">
-  <div class="page-title">Historial</div>
-  <div class="page-sub">Días anteriores guardados</div>
+<div id="s-hist" class="scr">
+  <div class="ptitle">Historial</div>
+  <div class="psub">Días anteriores guardados</div>
   <div id="hist-list"></div>
-  <div id="hist-empty" style="display:none;text-align:center;padding:50px 0;color:var(--text3)">
+  <div id="hist-empty" style="display:none;text-align:center;padding:50px 0;color:var(--t3)">
     <div style="font-size:44px">📭</div>
     <div style="margin-top:10px;font-size:14px">Sin historial aún</div>
   </div>
 </div>
 
 <!-- ████ ESTADÍSTICAS ████ -->
-<div id="s-stats" class="screen">
-  <div class="page-title">Estadísticas</div>
-  <div class="page-sub">Rendimiento y gastos</div>
-
-  <div class="section-label">Ganancias</div>
+<div id="s-stats" class="scr">
+  <div class="ptitle">Estadísticas</div>
+  <div class="psub">Rendimiento y gastos</div>
+  <div class="slabel" style="margin-top:0">Ganancias</div>
   <div class="card">
-    <div class="stat-row"><span class="stat-lbl">Hoy</span><span class="stat-val gold" id="st-hoy">$0</span></div>
-    <div class="stat-row"><span class="stat-lbl">Quincena</span><span class="stat-val gold" id="st-qui">$0</span></div>
-    <div class="stat-row"><span class="stat-lbl">Mes</span><span class="stat-val gold" id="st-mes">$0</span></div>
-    <div class="stat-row"><span class="stat-lbl">Promedio diario</span><span class="stat-val" id="st-prom">$0</span></div>
+    <div class="sr"><span class="sl">Hoy</span><span class="sv g" id="st-hoy">$0</span></div>
+    <div class="sr"><span class="sl">Quincena</span><span class="sv g" id="st-qui">$0</span></div>
+    <div class="sr"><span class="sl">Mes</span><span class="sv g" id="st-mes">$0</span></div>
+    <div class="sr"><span class="sl">Promedio diario</span><span class="sv" id="st-prom">$0</span></div>
   </div>
-
-  <div class="section-label">Entregas</div>
+  <div class="slabel">Entregas</div>
   <div class="card">
-    <div class="stat-row"><span class="stat-lbl">Tasa de éxito</span><span class="stat-val" id="st-tasa">—</span></div>
-    <div class="stat-row"><span class="stat-lbl">CABA</span><span class="stat-val" id="st-caba">0</span></div>
-    <div class="stat-row"><span class="stat-lbl">GBA1</span><span class="stat-val" id="st-gba1">0</span></div>
-    <div class="stat-row"><span class="stat-lbl">GBA2</span><span class="stat-val" id="st-gba2">0</span></div>
-    <div class="stat-row"><span class="stat-lbl">GBA3</span><span class="stat-val" id="st-gba3">0</span></div>
+    <div class="sr"><span class="sl">Tasa de éxito</span><span class="sv" id="st-tasa">—</span></div>
+    <div class="sr"><span class="sl">CABA</span><span class="sv" id="st-ca">0</span></div>
+    <div class="sr"><span class="sl">GBA1</span><span class="sv" id="st-g1">0</span></div>
+    <div class="sr"><span class="sl">GBA2</span><span class="sv" id="st-g2">0</span></div>
+    <div class="sr"><span class="sl">GBA3</span><span class="sv" id="st-g3">0</span></div>
   </div>
-
-  <div class="section-label">Gastos del mes</div>
+  <div class="slabel">Gastos del mes</div>
   <div class="card">
-    <div class="stat-row"><span class="stat-lbl">Combustible</span><span class="stat-val" id="st-comb">$0</span></div>
-    <div class="stat-row"><span class="stat-lbl">Peajes</span><span class="stat-val" id="st-peaj">$0</span></div>
-    <div class="stat-row"><span class="stat-lbl">Reintegro esperado</span><span class="stat-val gold" id="st-rein">$0</span></div>
+    <div class="sr"><span class="sl">Combustible</span><span class="sv" id="st-cb">$0</span></div>
+    <div class="sr"><span class="sl">Peajes</span><span class="sv" id="st-pj">$0</span></div>
+    <div class="sr"><span class="sl">Reintegro esperado</span><span class="sv g" id="st-ri">$0</span></div>
   </div>
 </div>
 
 <!-- ████ CONFIG ████ -->
-<div id="s-config" class="screen">
-  <div class="page-title">Config</div>
-  <div class="page-sub">Tarifas y preferencias</div>
+<div id="s-cfg" class="scr">
+  <div class="ptitle">Config</div>
+  <div class="psub">Preferencias de la app</div>
 
-  <div class="section-label">Tarifa por zona ($/paquete)</div>
+  <div class="slabel" style="margin-top:0">Sonidos</div>
   <div class="card">
-    <div class="rate-row"><span class="pill pill-caba" style="min-width:58px;justify-content:center">CABA</span><input type="number" class="inp" id="r-caba" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--text3)">$/pkg</span></div>
-    <div class="rate-row"><span class="pill pill-gba1" style="min-width:58px;justify-content:center">GBA1</span><input type="number" class="inp" id="r-gba1" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--text3)">$/pkg</span></div>
-    <div class="rate-row"><span class="pill pill-gba2" style="min-width:58px;justify-content:center">GBA2</span><input type="number" class="inp" id="r-gba2" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--text3)">$/pkg</span></div>
-    <div class="rate-row"><span class="pill pill-gba3" style="min-width:58px;justify-content:center">GBA3</span><input type="number" class="inp" id="r-gba3" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--text3)">$/pkg</span></div>
-    <button class="btn btn-gold" style="margin-top:12px" onclick="saveRates()">Guardar tarifas</button>
+    <div class="cfg-row">
+      <div><div class="cfg-lbl">Sonidos de botones</div><div class="cfg-sub">Aplica a Entregas y Colectas</div></div>
+      <label class="tog"><input type="checkbox" id="tog-snd" onchange="toggleSound(this.checked)"><div class="tog-tr"></div></label>
+    </div>
   </div>
 
-  <div class="section-label">Acerca de</div>
+  <div class="slabel">Tema visual</div>
   <div class="card">
-    <div class="about-logo">ML</div>
-    <div style="text-align:center;color:var(--text3);font-size:12px">Chofer App v3.0 · 2026</div>
-    <div style="text-align:center;margin-top:24px;color:var(--text2);line-height:2;font-size:14px">
-      Creado por <strong style="color:var(--text)">Darío Andrada</strong><br>
+    <div style="font-size:13px;color:var(--t2);margin-bottom:8px">Modo de pantalla</div>
+    <div class="th-opts">
+      <div class="th-opt" id="th-light" onclick="setTheme('light')">☀️<br>Light</div>
+      <div class="th-opt" id="th-dark" onclick="setTheme('dark')">🌙<br>Dark</div>
+      <div class="th-opt" id="th-auto" onclick="setTheme('auto')">🔄<br>Auto</div>
+    </div>
+    <div style="font-size:11px;color:var(--t3);margin-top:10px">Auto: claro de día, oscuro de noche</div>
+  </div>
+
+  <div class="slabel">Tarifa por zona ($/paquete)</div>
+  <div class="card">
+    <div class="rate-r"><span class="pill pc" style="min-width:56px;justify-content:center">CABA</span><input type="number" class="inp" id="r-ca" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--t3)">$/pkg</span></div>
+    <div class="rate-r"><span class="pill pg" style="min-width:56px;justify-content:center">GBA1</span><input type="number" class="inp" id="r-g1" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--t3)">$/pkg</span></div>
+    <div class="rate-r"><span class="pill po" style="min-width:56px;justify-content:center">GBA2</span><input type="number" class="inp" id="r-g2" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--t3)">$/pkg</span></div>
+    <div class="rate-r"><span class="pill pr" style="min-width:56px;justify-content:center">GBA3</span><input type="number" class="inp" id="r-g3" inputmode="numeric" style="flex:1"><span style="font-size:12px;color:var(--t3)">$/pkg</span></div>
+    <button class="btn btn-g" style="margin-top:12px" onclick="saveRates()">Guardar tarifas</button>
+  </div>
+
+  <div class="slabel">Acerca de</div>
+  <div class="card">
+    <div class="about-lg">ML</div>
+    <div style="text-align:center;color:var(--t3);font-size:12px">Chofer App v5.0 · 2026</div>
+    <div style="text-align:center;margin-top:22px;color:var(--t2);line-height:2;font-size:14px">
+      Creado por <strong style="color:var(--t1)">Darío Andrada</strong><br>
       <a href="mailto:dandrada23@gmail.com" style="color:var(--gold);text-decoration:none">dandrada23@gmail.com</a>
     </div>
   </div>
@@ -509,128 +428,100 @@ select.inp{appearance:none}
 
 <!-- ████ NAV ████ -->
 <nav id="nav">
-  <button class="nav-btn active" data-s="s-home" onclick="go('s-home')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>Inicio
+  <button class="nb on" data-s="s-home" onclick="go('s-home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>Inicio
   </button>
-  <button class="nav-btn" data-s="s-entregas" onclick="go('s-entregas')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Entregas
+  <button class="nb" data-s="s-ent" onclick="go('s-ent')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Entregas
   </button>
-  <button class="nav-btn" data-s="s-colectas" onclick="go('s-colectas')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>Colectas
+  <button class="nb" data-s="s-col" onclick="go('s-col')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>Colectas
   </button>
-  <button class="nav-btn" data-s="s-combustible" onclick="go('s-combustible')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V6a2 2 0 012-2h7a2 2 0 012 2v16"/><path d="M3 13h12"/><path d="M17 5l3 3-3 3"/><line x1="20" y1="8" x2="20" y2="22"/></svg>Combustible
+  <button class="nb" data-s="s-comb" onclick="go('s-comb')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 22V6a2 2 0 012-2h7a2 2 0 012 2v16"/><path d="M3 13h12"/><path d="M17 5l3 3-3 3"/><line x1="20" y1="8" x2="20" y2="22"/></svg>Combustible
   </button>
-  <button class="nav-btn" data-s="s-history" onclick="go('s-history')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 15,15"/></svg>Historial
+  <button class="nb" data-s="s-hist" onclick="go('s-hist')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 15,15"/></svg>Historial
   </button>
-  <button class="nav-btn" data-s="s-stats" onclick="go('s-stats')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Stats
+  <button class="nb" data-s="s-stats" onclick="go('s-stats')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Stats
   </button>
-  <button class="nav-btn" data-s="s-config" onclick="go('s-config')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Config
+  <button class="nb" data-s="s-cfg" onclick="go('s-cfg')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Config
   </button>
 </nav>
 
 <!-- ████ MODALS ████ -->
-
-<!-- No entregado -->
-<div class="overlay" id="m-ne">
+<!-- NE -->
+<div class="ov" id="m-ne">
   <div class="modal">
-    <div class="modal-drag"></div>
-    <div class="modal-title">No entregado</div>
-    <div class="inp-group"><label class="inp-label">Cantidad</label><input type="number" class="inp" id="ne-cant" placeholder="1" inputmode="numeric"></div>
-    <div class="inp-group"><label class="inp-label">Zona</label>
-      <select class="inp" id="ne-zona">
-        <option value="caba">CABA</option><option value="gba1">GBA1</option>
-        <option value="gba2">GBA2</option><option value="gba3">GBA3</option>
-      </select>
+    <div class="m-drag"></div><div class="m-title">No entregado</div>
+    <div class="ig"><label class="il">Cantidad</label><input type="number" class="inp" id="ne-cant" placeholder="1" inputmode="numeric"></div>
+    <div class="ig"><label class="il">Zona</label>
+      <select class="inp" id="ne-zona"><option value="caba">CABA</option><option value="gba1">GBA1</option><option value="gba2">GBA2</option><option value="gba3">GBA3</option></select>
     </div>
-    <label class="inp-label">Motivo</label>
-    <div class="motivo-grid" id="motivo-grid"></div>
-    <div style="display:flex;gap:10px;margin-top:4px">
-      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-ne')">Cancelar</button>
-      <button class="btn btn-gold" style="flex:1" onclick="saveNE()">Guardar</button>
-    </div>
+    <label class="il">Motivo</label>
+    <div class="mg" id="m-grid"></div>
+    <div style="display:flex;gap:10px"><button class="btn btn-gh" style="flex:1" onclick="closeM('m-ne')">Cancelar</button><button class="btn btn-g" style="flex:1" onclick="saveNE()">Guardar</button></div>
   </div>
 </div>
-
-<!-- Combustible -->
-<div class="overlay" id="m-comb">
+<!-- COMB -->
+<div class="ov" id="m-comb">
   <div class="modal">
-    <div class="modal-drag"></div>
-    <div class="modal-title">Carga de combustible</div>
-    <div class="inp-group"><label class="inp-label">Litros</label><input type="number" class="inp" id="c-lit" inputmode="decimal" placeholder="30.5"></div>
-    <div class="inp-group"><label class="inp-label">Monto total ($)</label><input type="number" class="inp" id="c-monto" inputmode="numeric" placeholder="18000"></div>
-    <div class="inp-group"><label class="inp-label">Kilometraje</label><input type="number" class="inp" id="c-km" inputmode="numeric" placeholder="128500"></div>
-    <div style="display:flex;gap:10px">
-      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-comb')">Cancelar</button>
-      <button class="btn btn-gold" style="flex:1" onclick="saveComb()">Guardar</button>
-    </div>
+    <div class="m-drag"></div><div class="m-title">Carga de combustible</div>
+    <div class="ig"><label class="il">Litros</label><input type="number" class="inp" id="c-lit" inputmode="decimal" placeholder="30.5"></div>
+    <div class="ig"><label class="il">Monto total ($)</label><input type="number" class="inp" id="c-monto" inputmode="numeric" placeholder="18000"></div>
+    <div class="ig"><label class="il">Kilometraje</label><input type="number" class="inp" id="c-km" inputmode="numeric" placeholder="128500"></div>
+    <div style="display:flex;gap:10px"><button class="btn btn-gh" style="flex:1" onclick="closeM('m-comb')">Cancelar</button><button class="btn btn-g" style="flex:1" onclick="saveComb()">Guardar</button></div>
   </div>
 </div>
-
-<!-- Peaje -->
-<div class="overlay" id="m-peaje">
+<!-- PEAJE -->
+<div class="ov" id="m-peaje">
   <div class="modal">
-    <div class="modal-drag"></div>
-    <div class="modal-title">Peaje</div>
-    <div class="inp-group"><label class="inp-label">Autopista</label><input type="text" class="inp" id="p-auto" placeholder="Ej: Panamericana"></div>
-    <div class="inp-group"><label class="inp-label">Monto ($)</label><input type="number" class="inp" id="p-monto" inputmode="numeric" placeholder="900"></div>
-    <div style="display:flex;gap:10px">
-      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-peaje')">Cancelar</button>
-      <button class="btn btn-gold" style="flex:1" onclick="savePeaje()">Guardar</button>
-    </div>
+    <div class="m-drag"></div><div class="m-title">Peaje</div>
+    <div class="ig"><label class="il">Autopista</label><input type="text" class="inp" id="p-auto" placeholder="Ej: Panamericana"></div>
+    <div class="ig"><label class="il">Monto ($)</label><input type="number" class="inp" id="p-monto" inputmode="numeric" placeholder="900"></div>
+    <div style="display:flex;gap:10px"><button class="btn btn-gh" style="flex:1" onclick="closeM('m-peaje')">Cancelar</button><button class="btn btn-g" style="flex:1" onclick="savePeaje()">Guardar</button></div>
   </div>
 </div>
-
-<!-- Vehículo -->
-<div class="overlay" id="m-veh">
+<!-- VEH -->
+<div class="ov" id="m-veh">
   <div class="modal">
-    <div class="modal-drag"></div>
-    <div class="modal-title">Nuevo vehículo</div>
-    <div class="inp-group"><label class="inp-label">Marca</label><input type="text" class="inp" id="v-marca" placeholder="Ej: Citroen"></div>
-    <div class="inp-group"><label class="inp-label">Modelo</label><input type="text" class="inp" id="v-modelo" placeholder="Ej: Berlingo"></div>
-    <div class="inp-group"><label class="inp-label">Combustible</label>
-      <select class="inp" id="v-comb"><option>Nafta</option><option>Gasoil</option><option>GNC</option><option>Eléctrico</option></select>
-    </div>
-    <div class="inp-group"><label class="inp-label">Icono</label><div class="icon-grid" id="icon-grid"></div></div>
-    <div class="inp-group"><label class="inp-label">Color del vehículo</label><div class="color-grid" id="color-grid"></div></div>
-    <div style="display:flex;gap:10px;margin-top:6px">
-      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('m-veh')">Cancelar</button>
-      <button class="btn btn-gold" style="flex:1" onclick="saveVehicle()">Guardar</button>
-    </div>
+    <div class="m-drag"></div><div class="m-title">Nuevo vehículo</div>
+    <div class="ig"><label class="il">Marca</label><input type="text" class="inp" id="v-marca" placeholder="Ej: Citroen"></div>
+    <div class="ig"><label class="il">Modelo</label><input type="text" class="inp" id="v-modelo" placeholder="Ej: Berlingo"></div>
+    <div class="ig"><label class="il">Combustible</label><select class="inp" id="v-comb"><option>Nafta</option><option>Gasoil</option><option>GNC</option><option>Eléctrico</option></select></div>
+    <div class="ig"><label class="il">Icono</label><div class="igrid" id="i-grid"></div></div>
+    <div class="ig"><label class="il">Color</label><div class="cgrid" id="c-grid"></div></div>
+    <div style="display:flex;gap:10px"><button class="btn btn-gh" style="flex:1" onclick="closeM('m-veh')">Cancelar</button><button class="btn btn-g" style="flex:1" onclick="saveVeh()">Guardar</button></div>
   </div>
 </div>
-
-<!-- Cerrar día -->
-<div class="overlay" id="m-close">
+<!-- CERRAR DÍA -->
+<div class="ov" id="m-close">
   <div class="modal">
-    <div class="modal-drag"></div>
-    <div class="modal-title">Cerrar día</div>
-    <div id="close-summary"></div>
-    <button class="btn btn-danger" style="margin-top:4px" onclick="confirmClose()">✅ Confirmar cierre</button>
-    <button class="btn btn-ghost" style="margin-top:10px" onclick="closeModal('m-close')">Cancelar</button>
+    <div class="m-drag"></div><div class="m-title">Cerrar día</div>
+    <div id="close-sum"></div>
+    <button class="btn btn-d" style="margin-top:4px" onclick="confirmClose()">✅ Confirmar cierre</button>
+    <button class="btn btn-gh" style="margin-top:10px" onclick="closeM('m-close')">Cancelar</button>
   </div>
 </div>
-
-<!-- Historial detalle -->
-<div class="overlay" id="m-hist">
+<!-- HISTORIAL DETALLE -->
+<div class="ov" id="m-hdet">
   <div class="modal">
-    <div class="modal-drag"></div>
-    <div class="modal-title" id="m-hist-title">Detalle</div>
-    <div id="m-hist-body"></div>
-    <button class="btn btn-ghost" style="margin-top:14px" onclick="closeModal('m-hist')">Cerrar</button>
+    <div class="m-drag"></div><div class="m-title" id="mh-title">Detalle</div>
+    <div id="mh-body"></div>
+    <button class="btn btn-gh" style="margin-top:14px" onclick="closeM('m-hdet')">Cerrar</button>
   </div>
 </div>
 
 <script>
-// ═══════════════════════════════════════
+// ══════════════════════════
 //  CONSTANTS
-// ═══════════════════════════════════════
-const DEF_RATES={caba:1726,gba1:1987,gba2:2938,gba3:3582};
-const ZONES=['caba','gba1','gba2','gba3'];
+// ══════════════════════════
+const DR={caba:1726,gba1:1987,gba2:2938,gba3:3582};
+const ZS=['caba','gba1','gba2','gba3'];
 const ZL={caba:'CABA',gba1:'GBA1',gba2:'GBA2',gba3:'GBA3'};
+const ZP={caba:'pc',gba1:'pg',gba2:'po',gba3:'pr'}; // pill class
 const MOTIVOS=['No había nadie','Dirección incorrecta','Vehículo averiado',
   'No llegué antes de las 23hs','Reprogramado por el cliente',
   'No supo la clave secreta','Venta caída','Venta duplicada'];
@@ -641,423 +532,421 @@ const COLORS=[
   {n:'rojo',h:'#e74c3c'},{n:'azul',h:'#2980b9'},{n:'dorado',h:'#f39c12'},{n:'plateado',h:'#bdc3c7'}
 ];
 
-// ═══════════════════════════════════════
+// ══════════════════════════
 //  STATE
-// ═══════════════════════════════════════
-function todayLabel(){return new Date().toLocaleDateString('es-AR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})}
-function todayISO(){return new Date().toISOString().slice(0,10)}
-function fmt(n){return '$'+Math.round(n).toLocaleString('es-AR')}
-function timeNow(){return new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}
+// ══════════════════════════
+const todayLbl=()=>new Date().toLocaleDateString('es-AR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+const todayISO=()=>new Date().toISOString().slice(0,10);
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const tnow=()=>new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+const zdef=()=>({caba:0,gba1:0,gba2:0,gba3:0});
 
 function freshDay(){
   return{
-    label:todayLabel(),iso:todayISO(),cargados:0,
-    entregas:{caba:0,gba1:0,gba2:0,gba3:0},
-    noEntregados:[],bicis:0,
-    // colectas = array of saved colectas
-    colectas:[],
-    // current colecta counters (not yet saved)
-    curFlex:{caba:0,gba1:0,gba2:0,gba3:0},
-    curPart:{caba:0,gba1:0,gba2:0,gba3:0},
-    kmI:0,kmF:0,combustible:[],peajes:[]
+    label:todayLbl(),iso:todayISO(),cargados:0,
+    ent:zdef(),ne:[],bicis:0,
+    cols:[],          // saved colectas
+    cf:zdef(),cp:zdef(), // current flex/part counters
+    kmI:0,kmF:0,comb:[],peajes:[]
   };
 }
 
 let S={
-  rates:{...DEF_RATES},
-  today:freshDay(),
-  vehicles:[],activeVeh:null,
-  history:[],
-  eyeOpen:true,
-  lastColTime:null,lastColZone:null
+  rates:{...DR},today:freshDay(),
+  veh:[],aVeh:null,hist:[],
+  eyeOpen:true,snd:true,theme:'dark',
+  lct:null,lcz:null  // last colecta time/zone
 };
-let _selMotivo=null,_selIcon='🚚',_selColor='blanco';
-let _colTimer=null;
-let _tt;
+let _sm=null,_si='🚚',_sc='blanco';
+let _ctm=null,_tt=null,_atm=null;
+let _actx=null;
 
-// ═══════════════════════════════════════
+// ══════════════════════════
 //  COMPUTED
-// ═══════════════════════════════════════
-const totE    = ()=>ZONES.reduce((a,z)=>a+S.today.entregas[z],0);
-const gainE   = ()=>ZONES.reduce((a,z)=>a+S.today.entregas[z]*S.rates[z],0);
-const gainC   = ()=>S.today.colectas.length*10000;
-const gainB   = ()=>S.today.bicis*5000;
-const gainT   = ()=>gainE()+gainC()+gainB();
-const rest    = ()=>Math.max(0,S.today.cargados-totE()-S.today.bicis);
-const canDel  = ()=>S.today.cargados>0;
-// current colecta counters total
-const curColT = ()=>ZONES.reduce((a,z)=>a+S.today.curFlex[z]+S.today.curPart[z],0);
-// all colected packages across saved colectas + current
-const totColSaved = ()=>S.today.colectas.reduce((a,c)=>a+c.total,0);
+// ══════════════════════════
+const totE  =()=>ZS.reduce((a,z)=>a+S.today.ent[z],0);
+const gainE =()=>ZS.reduce((a,z)=>a+S.today.ent[z]*S.rates[z],0);
+const gainC =()=>S.today.cols.length*10000;
+const gainB =()=>S.today.bicis*5000;
+const gainT =()=>gainE()+gainC()+gainB();
+const rest  =()=>Math.max(0,S.today.cargados-totE()-S.today.bicis);
+const canDel=()=>S.today.cargados>0;
+const curCT =()=>ZS.reduce((a,z)=>a+S.today.cf[z]+S.today.cp[z],0);
 
-// ═══════════════════════════════════════
+// ══════════════════════════
 //  PERSIST
-// ═══════════════════════════════════════
-function save(){try{localStorage.setItem('mlc3',JSON.stringify(S))}catch(e){}}
+// ══════════════════════════
+function save(){try{localStorage.setItem('mlc5',JSON.stringify(S))}catch(e){}}
 function load(){
   try{
-    const d=JSON.parse(localStorage.getItem('mlc3')||'null');
+    const d=JSON.parse(localStorage.getItem('mlc5')||'null');
     if(!d)return;
     if(d.rates)S.rates=d.rates;
-    if(d.vehicles)S.vehicles=d.vehicles;
-    if(d.activeVeh!==undefined)S.activeVeh=d.activeVeh;
-    if(d.history)S.history=d.history;
+    if(d.veh)S.veh=d.veh;
+    if(d.aVeh!==undefined)S.aVeh=d.aVeh;
+    if(d.hist)S.hist=d.hist;
     if(d.eyeOpen!==undefined)S.eyeOpen=d.eyeOpen;
+    if(d.snd!==undefined)S.snd=d.snd;
+    if(d.theme)S.theme=d.theme;
     if(d.today&&d.today.iso===todayISO())S.today=d.today;
-    if(d.lastColTime)S.lastColTime=d.lastColTime;
-    if(d.lastColZone)S.lastColZone=d.lastColZone;
+    if(d.lct)S.lct=d.lct;
+    if(d.lcz)S.lcz=d.lcz;
   }catch(e){}
 }
 
-// ═══════════════════════════════════════
-//  SOUND — Web Audio tap
-// ═══════════════════════════════════════
-let _actx=null;
+// ══════════════════════════
+//  THEME
+// ══════════════════════════
+const isNight=()=>{const h=new Date().getHours();return h>=20||h<6};
+function applyTheme(t){
+  const actual=t==='auto'?(isNight()?'dark':'light'):t;
+  document.documentElement.setAttribute('data-theme',actual);
+  const mc=document.getElementById('meta-theme');
+  if(mc)mc.content=actual==='dark'?'#080c10':'#f0f2f5';
+}
+function setTheme(t){
+  S.theme=t;applyTheme(t);
+  document.querySelectorAll('.th-opt').forEach(e=>e.classList.remove('sel'));
+  const el=document.getElementById('th-'+t);if(el)el.classList.add('sel');
+  if(_atm){clearInterval(_atm);_atm=null}
+  if(t==='auto')_atm=setInterval(()=>applyTheme('auto'),60000);
+  save();toast(t==='light'?'☀️ Modo claro':t==='dark'?'🌙 Modo oscuro':'🔄 Modo automático');
+}
+function initTheme(){
+  applyTheme(S.theme);
+  document.querySelectorAll('.th-opt').forEach(e=>e.classList.remove('sel'));
+  const el=document.getElementById('th-'+S.theme);if(el)el.classList.add('sel');
+  if(S.theme==='auto')_atm=setInterval(()=>applyTheme('auto'),60000);
+}
+
+// ══════════════════════════
+//  SOUND
+// ══════════════════════════
 function playTap(){
+  if(!S.snd)return;
   try{
     if(!_actx)_actx=new(window.AudioContext||window.webkitAudioContext)();
-    const o=_actx.createOscillator();
-    const g=_actx.createGain();
+    const o=_actx.createOscillator(),g=_actx.createGain();
     o.connect(g);g.connect(_actx.destination);
-    o.type='sine';o.frequency.setValueAtTime(880,_actx.currentTime);
+    o.type='sine';
+    o.frequency.setValueAtTime(880,_actx.currentTime);
     o.frequency.exponentialRampToValueAtTime(440,_actx.currentTime+0.06);
-    g.gain.setValueAtTime(0.18,_actx.currentTime);
+    g.gain.setValueAtTime(0.16,_actx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001,_actx.currentTime+0.08);
     o.start(_actx.currentTime);o.stop(_actx.currentTime+0.08);
   }catch(e){}
 }
+function toggleSound(on){S.snd=on;save();toast(on?'🔊 Sonidos activados':'🔇 Sonidos desactivados')}
 
-// ═══════════════════════════════════════
-//  EYE TOGGLE
-// ═══════════════════════════════════════
-const EYE_OPEN=`<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
-const EYE_CLOSED=`<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>`;
-
+// ══════════════════════════
+//  EYE
+// ══════════════════════════
+const EO=`<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+const EC=`<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>`;
 function toggleEye(){
   S.eyeOpen=!S.eyeOpen;
-  document.getElementById('eye-icon').innerHTML=S.eyeOpen?EYE_OPEN:EYE_CLOSED;
-  updateGananciaDisplay();
-  save();
+  document.getElementById('eye-i').innerHTML=S.eyeOpen?EO:EC;
+  updGanancia();save();
+}
+function updGanancia(){
+  const el=document.getElementById('h-g');
+  if(S.eyeOpen){el.textContent=fmt(gainT());el.style.fontSize='52px';el.style.letterSpacing='-2px'}
+  else{el.textContent='$ ••••••••';el.style.fontSize='34px';el.style.letterSpacing='2px'}
 }
 
-function updateGananciaDisplay(){
-  const el=document.getElementById('h-ganancia');
-  if(S.eyeOpen){
-    el.textContent=fmt(gainT());
-    el.style.letterSpacing='-2px';
-    el.style.fontSize='52px';
-  } else {
-    el.textContent='$ ••••••••';
-    el.style.letterSpacing='2px';
-    el.style.fontSize='36px';
-  }
+// ══════════════════════════
+//  COLOR FILTER
+// ══════════════════════════
+function cf(name){
+  return({blanco:'brightness(0) invert(1)',negro:'brightness(0)',gris:'brightness(0) invert(.5)',
+    rojo:'invert(1) sepia(1) saturate(6) hue-rotate(320deg)',azul:'invert(1) sepia(1) saturate(4) hue-rotate(190deg)',
+    dorado:'invert(1) sepia(1) saturate(6) hue-rotate(10deg)',plateado:'brightness(0) invert(.8)'})[name]||'none';
 }
 
-// ═══════════════════════════════════════
+// ══════════════════════════
 //  RENDER ALL
-// ═══════════════════════════════════════
-function renderAll(){
-  renderHome();renderZoneCounters();renderBicis();renderNEList();
-  renderColectas();renderCombustible();renderVehicles();
-  renderHistory();renderStats();renderRates();
-  save();
-}
+// ══════════════════════════
+function rAll(){rHome();rZctr();rBicis();rNE();rColectas();rComb();rVeh();rHist();rStats();rRates();rCfgUI();save()}
 
 // ── HOME ──
-function renderHome(){
+function rHome(){
   document.getElementById('h-date').textContent=S.today.label;
-  updateGananciaDisplay();
-  document.getElementById('eye-icon').innerHTML=S.eyeOpen?EYE_OPEN:EYE_CLOSED;
-  document.getElementById('h-ganancia-meta').textContent=
-    `${totE()} entregas · ${S.today.colectas.length} colectas · ${S.today.bicis} bicis`;
-
-  const ci=document.getElementById('inp-cargados');
+  updGanancia();
+  document.getElementById('eye-i').innerHTML=S.eyeOpen?EO:EC;
+  document.getElementById('h-gm').textContent=`${totE()} entregas · ${S.today.cols.length} colectas · ${S.today.bicis} bicis`;
+  const ci=document.getElementById('i-carg');
   if(!ci.matches(':focus'))ci.value=S.today.cargados||'';
-  document.getElementById('h-cargados').textContent=S.today.cargados;
-  document.getElementById('h-entregados').textContent=totE()+S.today.bicis;
-  const r=rest();
-  const re=document.getElementById('h-restantes');
-  re.textContent=r;
-  re.className='pkt-cell-val'+(r===0&&S.today.cargados>0?' red':'');
-  document.getElementById('h-colectas').textContent=S.today.colectas.length;
-  document.getElementById('h-bicis').textContent=S.today.bicis;
-  ZONES.forEach(z=>{
-    document.getElementById(`hbr-${z}`).textContent=S.today.entregas[z];
-    document.getElementById(`hbr-${z}-e`).textContent=fmt(S.today.entregas[z]*S.rates[z]);
-  });
-
+  document.getElementById('h-c').textContent=S.today.cargados;
+  document.getElementById('h-e').textContent=totE()+S.today.bicis;
+  const rv=rest(),re=document.getElementById('h-r');
+  re.textContent=rv;re.style.color=rv===0&&S.today.cargados>0?'#ef4444':'var(--t1)';
+  document.getElementById('h-col').textContent=S.today.cols.length;
+  document.getElementById('h-bic').textContent=S.today.bicis;
+  // zona
+  const zm={caba:['z-c','z-ce'],gba1:['z-g1','z-g1e'],gba2:['z-g2','z-g2e'],gba3:['z-g3','z-g3e']};
+  ZS.forEach(z=>{document.getElementById(zm[z][0]).textContent=S.today.ent[z];document.getElementById(zm[z][1]).textContent=fmt(S.today.ent[z]*S.rates[z])});
   // veh badge
-  const v=S.vehicles.find(v=>v.id===S.activeVeh);
+  const v=S.veh.find(v=>v.id===S.aVeh);
   if(v){
-    const ic=document.getElementById('h-veh-icon');
-    ic.textContent=v.icon;ic.style.filter=colorFilter(v.color);
-    document.getElementById('h-veh-name').textContent=`${v.marca} ${v.modelo}`;
+    const ic=document.getElementById('h-vi');ic.textContent=v.icon;ic.style.filter=cf(v.color);
+    document.getElementById('h-vn').textContent=`${v.marca} ${v.modelo}`;
   } else {
-    document.getElementById('h-veh-icon').textContent='🚚';
-    document.getElementById('h-veh-icon').style.filter='none';
-    document.getElementById('h-veh-name').textContent='Sin vehículo';
+    document.getElementById('h-vi').textContent='🚚';document.getElementById('h-vi').style.filter='none';
+    document.getElementById('h-vn').textContent='Sin vehículo';
   }
-
   // close btn
-  const canClose=S.today.colectas.length>0||S.today.cargados>0;
-  document.getElementById('btn-close-day').className='btn btn-danger'+(canClose?'':' btn-disabled');
+  const ok=S.today.cols.length>0||S.today.cargados>0;
+  document.getElementById('btn-cd').className='btn btn-d'+(ok?'':' btn-off');
 }
 
 // ── ZONE COUNTERS ──
-function renderZoneCounters(){
-  document.getElementById('zone-counters').innerHTML=ZONES.map(z=>`
-    <div class="counter-row">
-      <span class="pill pill-${z}" style="min-width:62px;justify-content:center">${ZL[z]}</span>
-      <div class="counter-row-val" id="cnt-${z}">${S.today.entregas[z]}</div>
-      <div class="counter-row-btns">
-        <button class="cbtn cbtn-minus" ontouchstart="" onclick="doEntrega('${z}',-1)">−</button>
-        <button class="cbtn cbtn-plus" ontouchstart="" onclick="doEntrega('${z}',1)">+</button>
+function rZctr(){
+  document.getElementById('zctr').innerHTML=ZS.map(z=>`
+    <div class="ctr">
+      <span class="pill ${ZP[z]}" style="min-width:60px;justify-content:center">${ZL[z]}</span>
+      <div class="ctr-v" id="cnt-${z}">${S.today.ent[z]}</div>
+      <div class="ctr-btns">
+        <button class="cb cb-m" ontouchstart="" onclick="doEnt('${z}',-1)">−</button>
+        <button class="cb cb-p" ontouchstart="" onclick="doEnt('${z}',1)">+</button>
       </div>
     </div>`).join('');
 }
+function rBicis(){document.getElementById('cnt-b').textContent=S.today.bicis}
 
-function renderBicis(){document.getElementById('cnt-bicis').textContent=S.today.bicis}
-
-function renderNEList(){
-  document.getElementById('ne-list').innerHTML=
-    S.today.noEntregados.map((n,i)=>`
-      <div class="ne-item">
-        <span class="pill pill-${n.zona}">${ZL[n.zona]}</span>
-        <div class="ne-body">
-          <div style="font-size:13px;font-weight:600">${n.motivo}</div>
-          <div style="font-size:11px;color:var(--text2)">${n.cant} paquete${n.cant>1?'s':''}</div>
-        </div>
-        <button onclick="removeNE(${i})" style="background:none;border:none;color:var(--danger);font-size:20px;cursor:pointer;padding:4px">✕</button>
-      </div>`).join('');
+// ── NE ──
+function rNE(){
+  document.getElementById('ne-list').innerHTML=S.today.ne.map((n,i)=>`
+    <div class="ne-row">
+      <span class="pill ${ZP[n.zona]}">${ZL[n.zona]}</span>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600">${n.motivo}</div><div style="font-size:11px;color:var(--t2)">${n.cant} paquete${n.cant>1?'s':''}</div></div>
+      <button onclick="removeNE(${i})" style="background:none;border:none;color:#ef4444;font-size:20px;cursor:pointer;padding:4px">✕</button>
+    </div>`).join('');
 }
 
 // ── COLECTAS ──
-function renderColectas(){
-  // big number = current counters being registered
-  const curTotal=curColT();
-  document.getElementById('big-colectados').textContent=curTotal;
-  document.getElementById('col-sub').textContent=
-    `${S.today.colectas.length} colecta${S.today.colectas.length!==1?'s':''} guardada${S.today.colectas.length!==1?'s':''} · ${fmt(gainC())}`;
+function rColectas(){
+  document.getElementById('col-big').textContent=curCT();
+  document.getElementById('col-sub').textContent=`${S.today.cols.length} colecta${S.today.cols.length!==1?'s':''} guardada${S.today.cols.length!==1?'s':''} · ${fmt(gainC())}`;
 
-  // last pkg timer
-  const lp=document.getElementById('last-pkg');
-  if(S.lastColTime){
-    const s=Math.round((Date.now()-S.lastColTime)/1000);
-    const disp=s<60?`${s} seg`:`${Math.floor(s/60)}m ${s%60}s`;
-    const z=S.lastColZone||'caba';
-    lp.innerHTML=`<span style="font-weight:700;color:var(--text)">${disp}</span> — <span class="pill pill-${z}" style="font-size:13px">${ZL[z]}</span>`;
+  const lp=document.getElementById('col-last');
+  if(S.lct){
+    const sec=Math.round((Date.now()-S.lct)/1000);
+    const disp=sec<60?`${sec} seg`:`${Math.floor(sec/60)}m ${sec%60}s`;
+    const z=S.lcz||'caba';
+    lp.innerHTML=`<strong style="color:var(--t1)">${disp}</strong> — <span class="pill ${ZP[z]}" style="font-size:12px;padding:3px 10px">${ZL[z]}</span>`;
   } else {
-    lp.innerHTML=`<span style="color:var(--text3)">— sin paquetes aún —</span>`;
+    lp.innerHTML=`<span style="color:var(--t3)">— sin paquetes aún —</span>`;
   }
 
-  // FLEX counters
-  document.getElementById('col-flex').innerHTML=ZONES.map(z=>`
-    <div class="counter-row">
-      <span class="pill pill-${z}" style="min-width:62px;justify-content:center">${ZL[z]}</span>
-      <div class="counter-row-val" style="font-size:28px">${S.today.curFlex[z]}</div>
-      <div class="counter-row-btns">
-        <button class="cbtn cbtn-minus cbtn-sm" ontouchstart="" onclick="doColect('flex','${z}',-1)">−</button>
-        <button class="cbtn cbtn-plus cbtn-sm" ontouchstart="" onclick="doColect('flex','${z}',1)">+</button>
-      </div>
-    </div>`).join('');
+  // FLEX & PARTICULAR counters
+  ['flex','part'].forEach(tipo=>{
+    const key=tipo==='flex'?'cf':'cp';
+    document.getElementById('col-'+tipo).innerHTML=ZS.map(z=>`
+      <div class="ctr">
+        <span class="pill ${ZP[z]}" style="min-width:60px;justify-content:center">${ZL[z]}</span>
+        <div class="ctr-v" style="font-size:28px">${S.today[key][z]}</div>
+        <div class="ctr-btns">
+          <button class="cb cb-m cb-sm" ontouchstart="" onclick="doCol('${tipo}','${z}',-1)">−</button>
+          <button class="cb cb-p cb-sm" ontouchstart="" onclick="doCol('${tipo}','${z}',1)">+</button>
+        </div>
+      </div>`).join('');
+  });
 
-  // PARTICULAR counters
-  document.getElementById('col-part').innerHTML=ZONES.map(z=>`
-    <div class="counter-row">
-      <span class="pill pill-${z}" style="min-width:62px;justify-content:center">${ZL[z]}</span>
-      <div class="counter-row-val" style="font-size:28px">${S.today.curPart[z]}</div>
-      <div class="counter-row-btns">
-        <button class="cbtn cbtn-minus cbtn-sm" ontouchstart="" onclick="doColect('part','${z}',-1)">−</button>
-        <button class="cbtn cbtn-plus cbtn-sm" ontouchstart="" onclick="doColect('part','${z}',1)">+</button>
-      </div>
-    </div>`).join('');
-
-  // saved colectas history
-  renderColectasHist();
+  rColHist();
 }
 
-function renderColectasHist(){
-  const el=document.getElementById('colectas-hist');
-  if(!S.today.colectas.length){el.innerHTML='';return}
-  el.innerHTML='<div class="section-label" style="margin-top:0">Colectas del día</div>'+
-    [...S.today.colectas].reverse().map(c=>`
-      <div class="col-hist-item">
-        <div class="col-hist-title">Colecta #${c.num}</div>
-        <div class="col-hist-row">Total paquetes: <span>${c.total}</span></div>
-        <div class="col-hist-row">FLEX: <span>${c.flex}</span></div>
-        <div class="col-hist-row">PARTICULAR: <span>${c.part}</span></div>
-        <div class="col-hist-row">Hora: <span>${c.hora}</span></div>
-      </div>`).join('');
+// ── COLECTA HISTORY (new detailed format) ──
+function rColHist(){
+  const el=document.getElementById('col-hist');
+  if(!S.today.cols.length){el.innerHTML='';return}
+
+  el.innerHTML='<div class="slabel" style="margin-top:0">Colectas del día</div>'+
+    [...S.today.cols].reverse().map(col=>{
+      // Build one line per non-zero zone×type combo
+      const lines=[];
+      ZS.forEach(z=>{
+        if(col.df[z]>0) lines.push({qty:col.df[z],tipo:'FLEX',z});
+      });
+      ZS.forEach(z=>{
+        if(col.dp[z]>0) lines.push({qty:col.dp[z],tipo:'PART',z});
+      });
+
+      return`<div class="chc">
+        <div class="chc-title">
+          Colecta #${col.num}
+          <span style="font-size:12px;font-weight:400;color:var(--t2)">· ${col.hora} · ${col.total} pkds</span>
+        </div>
+        ${lines.map(l=>`
+          <div class="chc-line">
+            <span class="chc-qty">${l.qty}</span>
+            <span class="chc-type">${l.tipo}</span>
+            <span class="pill ${ZP[l.z]}" style="font-size:10px;padding:3px 9px">${ZL[l.z]}</span>
+          </div>`).join('')}
+      </div>`;
+    }).join('');
 }
 
 // ── COMBUSTIBLE ──
-function renderCombustible(){
-  const ci=document.getElementById('km-i'),cf=document.getElementById('km-f');
+function rComb(){
+  const ci=document.getElementById('km-i'),cf2=document.getElementById('km-f');
   if(!ci.matches(':focus'))ci.value=S.today.kmI||'';
-  if(!cf.matches(':focus'))cf.value=S.today.kmF||'';
-  const rec=S.today.kmF&&S.today.kmI?S.today.kmF-S.today.kmI:0;
-  document.getElementById('km-rec').textContent=rec>0?`${rec} km`:'0 km';
+  if(!cf2.matches(':focus'))cf2.value=S.today.kmF||'';
+  const rec=S.today.kmF>S.today.kmI?S.today.kmF-S.today.kmI:0;
+  document.getElementById('km-r').textContent=rec>0?`${rec} km`:'0 km';
 
-  const cl=document.getElementById('comb-list');
-  cl.innerHTML=S.today.combustible.length
-    ?S.today.combustible.map((c,i)=>`
-        <div class="hist-card" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-bottom:8px">
-          <div><div style="font-weight:700">${c.lit}L · ${fmt(c.monto)}</div><div style="font-size:12px;color:var(--text2)">${c.km?c.km+' km':''}</div></div>
-          <button onclick="removeComb(${i})" style="background:none;border:none;color:var(--danger);font-size:20px;cursor:pointer">✕</button>
+  document.getElementById('comb-list').innerHTML=S.today.comb.length
+    ?S.today.comb.map((c,i)=>`
+        <div class="hc" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-bottom:8px">
+          <div><div style="font-weight:700">${c.lit}L · ${fmt(c.monto)}</div>${c.km?`<div style="font-size:12px;color:var(--t2)">${c.km} km</div>`:''}</div>
+          <button onclick="rmComb(${i})" style="background:none;border:none;color:#ef4444;font-size:20px;cursor:pointer">✕</button>
         </div>`).join('')
-    :'<p style="color:var(--text3);font-size:13px;padding:8px 0">Sin cargas hoy</p>';
+    :'<p style="color:var(--t3);font-size:13px;padding:8px 0">Sin cargas hoy</p>';
 
-  const pl=document.getElementById('peaje-list');
-  pl.innerHTML=S.today.peajes.length
+  document.getElementById('peaje-list').innerHTML=S.today.peajes.length
     ?S.today.peajes.map((p,i)=>`
-        <div class="hist-card" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-bottom:8px">
-          <div><div style="font-weight:700">${p.auto}</div><div style="font-size:12px;color:var(--text2)">${fmt(p.monto)} · ${p.hora}</div></div>
-          <button onclick="removePeaje(${i})" style="background:none;border:none;color:var(--danger);font-size:20px;cursor:pointer">✕</button>
+        <div class="hc" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-bottom:8px">
+          <div><div style="font-weight:700">${p.auto}</div><div style="font-size:12px;color:var(--t2)">${fmt(p.monto)} · ${p.hora}</div></div>
+          <button onclick="rmPeaje(${i})" style="background:none;border:none;color:#ef4444;font-size:20px;cursor:pointer">✕</button>
         </div>`).join('')
-    :'<p style="color:var(--text3);font-size:13px;padding:8px 0">Sin peajes hoy</p>';
+    :'<p style="color:var(--t3);font-size:13px;padding:8px 0">Sin peajes hoy</p>';
 
-  const totC=S.today.combustible.reduce((a,c)=>a+c.monto,0);
-  const totP=S.today.peajes.reduce((a,p)=>a+p.monto,0);
-  const rein=Math.round(totC*.2)+totP;
-  document.getElementById('reintegro-card').innerHTML=`
-    <div class="stat-row"><span class="stat-lbl">Combustible hoy</span><span class="stat-val">${fmt(totC)}</span></div>
-    <div class="stat-row"><span class="stat-lbl">Peajes hoy</span><span class="stat-val">${fmt(totP)}</span></div>
-    <div class="stat-row"><span class="stat-lbl">20% combustible</span><span class="stat-val">${fmt(Math.round(totC*.2))}</span></div>
-    <div class="stat-row" style="border:none"><span class="stat-lbl" style="font-weight:700;color:var(--text)">Reintegro total</span><span class="stat-val gold">${fmt(rein)}</span></div>`;
+  const tC=S.today.comb.reduce((a,c)=>a+c.monto,0);
+  const tP=S.today.peajes.reduce((a,p)=>a+p.monto,0);
+  document.getElementById('reint-card').innerHTML=`
+    <div class="sr"><span class="sl">Combustible hoy</span><span class="sv">${fmt(tC)}</span></div>
+    <div class="sr"><span class="sl">Peajes hoy</span><span class="sv">${fmt(tP)}</span></div>
+    <div class="sr"><span class="sl">20% combustible</span><span class="sv">${fmt(Math.round(tC*.2))}</span></div>
+    <div class="sr" style="border:none"><span class="sl" style="font-weight:700;color:var(--t1)">Reintegro total</span><span class="sv g">${fmt(Math.round(tC*.2)+tP)}</span></div>`;
 }
 
 // ── VEHICLES ──
-function renderVehicles(){
+function rVeh(){
   const el=document.getElementById('veh-list');
-  if(!S.vehicles.length){el.innerHTML='<p style="text-align:center;color:var(--text3);padding:30px 0">Sin vehículos registrados</p>';return}
-  el.innerHTML=S.vehicles.map(v=>`
-    <div class="veh-card ${v.id===S.activeVeh?'active-v':''}" onclick="selectVeh('${v.id}')">
-      <div style="font-size:34px;line-height:1;filter:${colorFilter(v.color)}">${v.icon}</div>
-      <div style="flex:1">
-        <div style="font-weight:700;font-size:15px">${v.marca} ${v.modelo}</div>
-        <div style="font-size:12px;color:var(--text2)">${v.tipo} · ${v.comb}</div>
-      </div>
-      ${v.id===S.activeVeh?'<span style="color:var(--gold);font-size:13px;font-weight:700">★ ACTIVO</span>':''}
-      <button onclick="event.stopPropagation();deleteVeh('${v.id}')" style="background:none;border:none;color:var(--danger);font-size:18px;cursor:pointer;padding:4px">✕</button>
+  if(!S.veh.length){el.innerHTML='<p style="text-align:center;color:var(--t3);padding:30px 0">Sin vehículos registrados</p>';return}
+  el.innerHTML=S.veh.map(v=>`
+    <div class="vc ${v.id===S.aVeh?'act':''}" onclick="selVeh('${v.id}')">
+      <div style="font-size:34px;line-height:1;filter:${cf(v.color)}">${v.icon}</div>
+      <div style="flex:1"><div style="font-weight:700;font-size:15px">${v.marca} ${v.modelo}</div><div style="font-size:12px;color:var(--t2)">${v.tipo} · ${v.comb}</div></div>
+      ${v.id===S.aVeh?'<span style="color:var(--gold);font-size:13px;font-weight:700">★ ACTIVO</span>':''}
+      <button onclick="event.stopPropagation();delVeh('${v.id}')" style="background:none;border:none;color:#ef4444;font-size:18px;cursor:pointer;padding:4px">✕</button>
     </div>`).join('');
 }
 
-// ── HISTORY ──
-function renderHistory(){
-  const el=document.getElementById('hist-list');
-  const emp=document.getElementById('hist-empty');
-  if(!S.history.length){el.innerHTML='';emp.style.display='block';return}
+// ── HIST ──
+function rHist(){
+  const el=document.getElementById('hist-list'),emp=document.getElementById('hist-empty');
+  if(!S.hist.length){el.innerHTML='';emp.style.display='block';return}
   emp.style.display='none';
-  el.innerHTML=[...S.history].reverse().map((d,ri)=>{
-    const idx=S.history.length-1-ri;
-    const colPkds=d.colectas?d.colectas.reduce((a,c)=>a+c.total,0):0;
-    return`<div class="hist-card">
-      <div class="hist-date">${d.label}</div>
-      <div class="hist-gain">${fmt(d.gananciaTotal)}</div>
-      <div class="hist-meta">${d.totalE} entregas · ${d.colectas?d.colectas.length:0} colectas (${colPkds} pkds) · ${d.bicis} bicis</div>
-      <div class="hist-actions">
-        <button class="btn btn-ghost btn-sm" onclick="showHistDetail(${idx})">Ver detalle</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteHist(${idx})">Eliminar</button>
+  el.innerHTML=[...S.hist].reverse().map((d,ri)=>{
+    const idx=S.hist.length-1-ri;
+    const cp=d.cols?d.cols.reduce((a,c)=>a+c.total,0):0;
+    return`<div class="hc">
+      <div class="hc-date">${d.label}</div>
+      <div class="hc-g">${fmt(d.gt)}</div>
+      <div class="hc-m">${d.te} entregas · ${d.cols?d.cols.length:0} colectas (${cp} pkds) · ${d.bicis} bicis</div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-gh btn-sm" onclick="showHDet(${idx})">Ver detalle</button>
+        <button class="btn btn-d btn-sm" onclick="delHist(${idx})">Eliminar</button>
       </div>
     </div>`;
   }).join('');
 }
 
 // ── STATS ──
-function renderStats(){
+function rStats(){
   const now=new Date();const dn=now.getDate();
   const sm=d=>{const dd=new Date(d.iso||'');return dd.getMonth()===now.getMonth()&&dd.getFullYear()===now.getFullYear()};
-  const mes=S.history.filter(sm);
+  const mes=S.hist.filter(sm);
   const qui=mes.filter(d=>{const dd=new Date(d.iso);return dn<=15?dd.getDate()<=15:dd.getDate()>15});
-  const sg=a=>a.reduce((s,d)=>s+d.gananciaTotal,0);
-  const hoy=gainT();const mesG=sg(mes)+hoy;const quiG=sg(qui)+hoy;
-  const prom=Math.round(mesG/(mes.length+1));
+  const sg=a=>a.reduce((s,d)=>s+d.gt,0);
+  const hoy=gainT(),mesG=sg(mes)+hoy,quiG=sg(qui)+hoy,prom=Math.round(mesG/(mes.length+1));
   document.getElementById('st-hoy').textContent=fmt(hoy);
   document.getElementById('st-qui').textContent=fmt(quiG);
   document.getElementById('st-mes').textContent=fmt(mesG);
   document.getElementById('st-prom').textContent=fmt(prom);
-  const allD=[...S.history,{entregas:S.today.entregas,noEntregados:S.today.noEntregados}];
-  const tE=allD.reduce((a,d)=>a+ZONES.reduce((s,z)=>s+(d.entregas?.[z]||0),0),0);
-  const tNE=allD.reduce((a,d)=>a+(d.noEntregados||[]).reduce((s,n)=>s+(n.cant||0),0),0);
+  const allD=[...S.hist,{ent:S.today.ent,ne:S.today.ne}];
+  const tE=allD.reduce((a,d)=>a+ZS.reduce((s,z)=>s+(d.ent?.[z]||0),0),0);
+  const tNE=allD.reduce((a,d)=>a+(d.ne||[]).reduce((s,n)=>s+(n.cant||0),0),0);
   document.getElementById('st-tasa').textContent=tE+tNE>0?Math.round(tE/(tE+tNE)*100)+'%':'—';
-  ZONES.forEach(z=>document.getElementById(`st-${z}`).textContent=allD.reduce((a,d)=>a+(d.entregas?.[z]||0),0));
-  const aC=mes.reduce((a,d)=>a+(d.combustibleTotal||0),0)+S.today.combustible.reduce((a,c)=>a+c.monto,0);
-  const aP=mes.reduce((a,d)=>a+(d.peajesTotal||0),0)+S.today.peajes.reduce((a,p)=>a+p.monto,0);
-  document.getElementById('st-comb').textContent=fmt(aC);
-  document.getElementById('st-peaj').textContent=fmt(aP);
-  document.getElementById('st-rein').textContent=fmt(Math.round(aC*.2)+aP);
+  document.getElementById('st-ca').textContent=allD.reduce((a,d)=>a+(d.ent?.caba||0),0);
+  document.getElementById('st-g1').textContent=allD.reduce((a,d)=>a+(d.ent?.gba1||0),0);
+  document.getElementById('st-g2').textContent=allD.reduce((a,d)=>a+(d.ent?.gba2||0),0);
+  document.getElementById('st-g3').textContent=allD.reduce((a,d)=>a+(d.ent?.gba3||0),0);
+  const aC=mes.reduce((a,d)=>a+(d.ct||0),0)+S.today.comb.reduce((a,c)=>a+c.monto,0);
+  const aP=mes.reduce((a,d)=>a+(d.pt||0),0)+S.today.peajes.reduce((a,p)=>a+p.monto,0);
+  document.getElementById('st-cb').textContent=fmt(aC);
+  document.getElementById('st-pj').textContent=fmt(aP);
+  document.getElementById('st-ri').textContent=fmt(Math.round(aC*.2)+aP);
 }
 
 // ── RATES ──
-function renderRates(){
-  ZONES.forEach(z=>{const el=document.getElementById(`r-${z}`);if(el&&!el.matches(':focus'))el.value=S.rates[z]});
+function rRates(){
+  const m={caba:'r-ca',gba1:'r-g1',gba2:'r-g2',gba3:'r-g3'};
+  ZS.forEach(z=>{const el=document.getElementById(m[z]);if(el&&!el.matches(':focus'))el.value=S.rates[z]});
 }
 
-// ═══════════════════════════════════════
+// ── CONFIG UI ──
+function rCfgUI(){
+  const sw=document.getElementById('tog-snd');if(sw)sw.checked=S.snd;
+  document.querySelectorAll('.th-opt').forEach(e=>e.classList.remove('sel'));
+  const th=document.getElementById('th-'+S.theme);if(th)th.classList.add('sel');
+}
+
+// ══════════════════════════
 //  ACTIONS
-// ═══════════════════════════════════════
+// ══════════════════════════
 function setCargados(){
-  const v=parseInt(document.getElementById('inp-cargados').value)||0;
-  S.today.cargados=v;
-  document.getElementById('inp-cargados').blur();
-  toast(`📦 ${v} paquetes cargados`);renderAll();
+  const v=parseInt(document.getElementById('i-carg').value)||0;
+  S.today.cargados=v;document.getElementById('i-carg').blur();
+  toast(`📦 ${v} paquetes cargados`);rAll();
 }
 
-function doEntrega(zone,d){
+function doEnt(z,d){
   if(d>0&&!canDel()){toast('⚠️ Primero cargá los paquetes del día');return}
   if(d>0&&rest()===0){toast('⚠️ No quedan paquetes restantes');return}
-  const v=S.today.entregas[zone]+d;if(v<0)return;
-  S.today.entregas[zone]=v;renderAll();
+  const v=S.today.ent[z]+d;if(v<0)return;
+  S.today.ent[z]=v;playTap();rAll();
 }
 
 function doBici(d){
   if(d>0&&!canDel()){toast('⚠️ Primero cargá los paquetes del día');return}
   if(d>0&&rest()===0){toast('⚠️ No quedan paquetes restantes');return}
   const v=S.today.bicis+d;if(v<0)return;
-  S.today.bicis=v;renderAll();
+  S.today.bicis=v;playTap();rAll();
 }
 
-// ── COLECTA COUNTERS (with sound) ──
-function doColect(tipo,zone,d){
-  const v=S.today[tipo==='flex'?'curFlex':'curPart'][zone]+d;
-  if(v<0)return;
-  S.today[tipo==='flex'?'curFlex':'curPart'][zone]=v;
+function doCol(tipo,z,d){
+  const key=tipo==='flex'?'cf':'cp';
+  const v=S.today[key][z]+d;if(v<0)return;
+  S.today[key][z]=v;
   if(d>0){
-    playTap();
-    S.lastColTime=Date.now();S.lastColZone=zone;
-    if(_colTimer)clearInterval(_colTimer);
-    _colTimer=setInterval(renderColectas,1000);
+    playTap();S.lct=Date.now();S.lcz=z;
+    if(_ctm)clearInterval(_ctm);
+    _ctm=setInterval(rColectas,1000);
   }
-  renderAll();
+  rAll();
 }
 
-// ── REGISTRAR COLECTA ──
-function registrarColecta(){
-  const totalFlex=ZONES.reduce((a,z)=>a+S.today.curFlex[z],0);
-  const totalPart=ZONES.reduce((a,z)=>a+S.today.curPart[z],0);
-  const total=totalFlex+totalPart;
+function regColecta(){
+  const tf=ZS.reduce((a,z)=>a+S.today.cf[z],0);
+  const tp=ZS.reduce((a,z)=>a+S.today.cp[z],0);
+  const total=tf+tp;
   if(total===0){toast('⚠️ No hay paquetes en los contadores');return}
-
-  const num=S.today.colectas.length+1;
-  S.today.colectas.push({
-    num, total, flex:totalFlex, part:totalPart, hora:timeNow(),
-    detFlex:{...S.today.curFlex}, detPart:{...S.today.curPart}
+  const num=S.today.cols.length+1;
+  S.today.cols.push({
+    num,total,flex:tf,part:tp,hora:tnow(),
+    df:{...S.today.cf},dp:{...S.today.cp}
   });
-
-  // Reset counters
-  S.today.curFlex={caba:0,gba1:0,gba2:0,gba3:0};
-  S.today.curPart={caba:0,gba1:0,gba2:0,gba3:0};
-  S.lastColTime=null;S.lastColZone=null;
-  if(_colTimer){clearInterval(_colTimer);_colTimer=null}
-
-  toast(`✅ Colecta #${num} guardada · +$10.000`);
-  renderAll();
+  S.today.cf=zdef();S.today.cp=zdef();
+  S.lct=null;S.lcz=null;
+  if(_ctm){clearInterval(_ctm);_ctm=null}
+  toast(`✅ Colecta #${num} guardada · +$10.000`);rAll();
 }
 
 function saveKm(){
   S.today.kmI=parseInt(document.getElementById('km-i').value)||0;
   S.today.kmF=parseInt(document.getElementById('km-f').value)||0;
-  toast('✅ Kilometraje guardado');renderAll();
+  toast('✅ Kilometraje guardado');rAll();
 }
 
 function saveComb(){
@@ -1065,189 +954,182 @@ function saveComb(){
   const monto=parseInt(document.getElementById('c-monto').value)||0;
   const km=parseInt(document.getElementById('c-km').value)||0;
   if(!lit||!monto){toast('⚠️ Completá litros y monto');return}
-  S.today.combustible.push({lit,monto,km});
-  closeModal('m-comb');
-  document.getElementById('c-lit').value='';document.getElementById('c-monto').value='';document.getElementById('c-km').value='';
-  toast('⛽ Carga registrada');renderAll();
+  S.today.comb.push({lit,monto,km});
+  closeM('m-comb');['c-lit','c-monto','c-km'].forEach(id=>document.getElementById(id).value='');
+  toast('⛽ Carga registrada');rAll();
 }
 
 function savePeaje(){
   const auto=document.getElementById('p-auto').value.trim();
   const monto=parseInt(document.getElementById('p-monto').value)||0;
   if(!auto||!monto){toast('⚠️ Completá autopista y monto');return}
-  S.today.peajes.push({auto,monto,hora:timeNow()});
-  closeModal('m-peaje');
-  document.getElementById('p-auto').value='';document.getElementById('p-monto').value='';
-  toast('🛣️ Peaje registrado');renderAll();
+  S.today.peajes.push({auto,monto,hora:tnow()});
+  closeM('m-peaje');['p-auto','p-monto'].forEach(id=>document.getElementById(id).value='');
+  toast('🛣️ Peaje registrado');rAll();
 }
 
-function removeComb(i){S.today.combustible.splice(i,1);renderAll()}
-function removePeaje(i){S.today.peajes.splice(i,1);renderAll()}
-function removeNE(i){S.today.noEntregados.splice(i,1);renderAll()}
+function rmComb(i){S.today.comb.splice(i,1);rAll()}
+function rmPeaje(i){S.today.peajes.splice(i,1);rAll()}
+function removeNE(i){S.today.ne.splice(i,1);rAll()}
 
-// ── NO ENTREGADO ──
-function openNoEntregado(){
-  _selMotivo=null;document.getElementById('ne-cant').value='';
-  document.getElementById('motivo-grid').innerHTML=MOTIVOS.map(m=>`
-    <div class="motivo-chip" onclick="pickMotivo(this,'${m.replace(/'/g,"&#39;")}')">${m}</div>`).join('');
-  openModal('m-ne');
+// ── NE ──
+function openNE(){
+  _sm=null;document.getElementById('ne-cant').value='';
+  document.getElementById('m-grid').innerHTML=MOTIVOS.map(m=>`
+    <div class="mc" onclick="pickM(this,'${m.replace(/'/g,"&#39;")}')">${m}</div>`).join('');
+  openM('m-ne');
 }
-function pickMotivo(el,m){_selMotivo=m;document.querySelectorAll('.motivo-chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel')}
+function pickM(el,m){_sm=m;document.querySelectorAll('.mc').forEach(c=>c.classList.remove('sel'));el.classList.add('sel')}
 function saveNE(){
   const cant=parseInt(document.getElementById('ne-cant').value)||1;
   const zona=document.getElementById('ne-zona').value;
-  if(!_selMotivo){toast('⚠️ Seleccioná un motivo');return}
-  S.today.noEntregados.push({cant,zona,motivo:_selMotivo});
-  closeModal('m-ne');renderAll();
+  if(!_sm){toast('⚠️ Seleccioná un motivo');return}
+  S.today.ne.push({cant,zona,motivo:_sm});
+  closeM('m-ne');rAll();
 }
 
 // ── VEHICLES ──
-function openVehicleModal(){
-  _selIcon='🚚';_selColor='blanco';
+function openVeh(){
+  _si='🚚';_sc='blanco';
   document.getElementById('v-marca').value='';document.getElementById('v-modelo').value='';
-  document.getElementById('icon-grid').innerHTML=ICONS.map(ic=>`
-    <div class="icon-opt ${ic.e===_selIcon?'sel':''}" onclick="pickIcon(this,'${ic.e}')">${ic.e}</div>`).join('');
-  document.getElementById('color-grid').innerHTML=COLORS.map(c=>`
-    <div class="color-dot ${c.n===_selColor?'sel':''}" style="background:${c.h}" title="${c.n}" onclick="pickColor(this,'${c.n}')"></div>`).join('');
-  openModal('m-veh');
+  document.getElementById('i-grid').innerHTML=ICONS.map(ic=>`
+    <div class="iopt ${ic.e===_si?'sel':''}" onclick="pickI(this,'${ic.e}')">${ic.e}</div>`).join('');
+  document.getElementById('c-grid').innerHTML=COLORS.map(c=>`
+    <div class="cdot ${c.n===_sc?'sel':''}" style="background:${c.h}" title="${c.n}" onclick="pickC(this,'${c.n}')"></div>`).join('');
+  openM('m-veh');
 }
-function pickIcon(el,ic){_selIcon=ic;document.querySelectorAll('.icon-opt').forEach(e=>e.classList.remove('sel'));el.classList.add('sel')}
-function pickColor(el,name){_selColor=name;document.querySelectorAll('.color-dot').forEach(e=>e.classList.remove('sel'));el.classList.add('sel')}
-function saveVehicle(){
+function pickI(el,ic){_si=ic;document.querySelectorAll('.iopt').forEach(e=>e.classList.remove('sel'));el.classList.add('sel')}
+function pickC(el,name){_sc=name;document.querySelectorAll('.cdot').forEach(e=>e.classList.remove('sel'));el.classList.add('sel')}
+function saveVeh(){
   const marca=document.getElementById('v-marca').value.trim();
   const modelo=document.getElementById('v-modelo').value.trim();
   const comb=document.getElementById('v-comb').value;
   if(!marca||!modelo){toast('⚠️ Completá marca y modelo');return}
-  const tipo=ICONS.find(i=>i.e===_selIcon)?.l||'Auto';
-  const v={id:Date.now().toString(),marca,modelo,comb,tipo,icon:_selIcon,color:_selColor};
-  S.vehicles.push(v);if(!S.activeVeh)S.activeVeh=v.id;
-  closeModal('m-veh');toast(`🚗 ${marca} ${modelo} registrado`);renderAll();
+  const tipo=ICONS.find(i=>i.e===_si)?.l||'Auto';
+  const v={id:Date.now().toString(),marca,modelo,comb,tipo,icon:_si,color:_sc};
+  S.veh.push(v);if(!S.aVeh)S.aVeh=v.id;
+  closeM('m-veh');toast(`🚗 ${marca} ${modelo} registrado`);rAll();
 }
-function selectVeh(id){S.activeVeh=id;toast('✅ Vehículo activo actualizado');renderAll()}
-function deleteVeh(id){
-  S.vehicles=S.vehicles.filter(v=>v.id!==id);
-  if(S.activeVeh===id)S.activeVeh=S.vehicles[0]?.id||null;
-  renderAll();
-}
-function colorFilter(name){
-  return({blanco:'brightness(0) invert(1)',negro:'brightness(0)',gris:'brightness(0) invert(.5)',
-    rojo:'invert(1) sepia(1) saturate(6) hue-rotate(320deg)',azul:'invert(1) sepia(1) saturate(4) hue-rotate(190deg)',
-    dorado:'invert(1) sepia(1) saturate(6) hue-rotate(10deg)',plateado:'brightness(0) invert(.8)'})[name]||'none';
-}
+function selVeh(id){S.aVeh=id;toast('✅ Vehículo activo actualizado');rAll()}
+function delVeh(id){S.veh=S.veh.filter(v=>v.id!==id);if(S.aVeh===id)S.aVeh=S.veh[0]?.id||null;rAll()}
 
 function saveRates(){
-  ZONES.forEach(z=>{const v=parseInt(document.getElementById(`r-${z}`).value);if(v>0)S.rates[z]=v});
-  toast('✅ Tarifas guardadas');renderAll();
+  const m={caba:'r-ca',gba1:'r-g1',gba2:'r-g2',gba3:'r-g3'};
+  ZS.forEach(z=>{const v=parseInt(document.getElementById(m[z]).value);if(v>0)S.rates[z]=v});
+  toast('✅ Tarifas guardadas');rAll();
 }
 
 // ── CLOSE DAY ──
 function openCloseDay(){
+  if(!S.today.cols.length&&!S.today.cargados){toast('⚠️ Registrá colectas o paquetes primero');return}
   const t=S.today;
-  if(!S.today.colectas.length&&!S.today.cargados){toast('⚠️ Registrá colectas o paquetes primero');return}
-  const totComb=t.combustible.reduce((a,c)=>a+c.monto,0);
-  const totPeaj=t.peajes.reduce((a,p)=>a+p.monto,0);
-  const colPkds=t.colectas.reduce((a,c)=>a+c.total,0);
-
-  document.getElementById('close-summary').innerHTML=`
-    <div class="sum-row"><span>Fecha</span><span>${t.label}</span></div>
-    <div class="sum-row"><span>Paquetes cargados</span><span>${t.cargados}</span></div>
-    <div class="sum-row"><span>Total entregados</span><span>${totE()+t.bicis}</span></div>
-    <div class="sum-row"><span>CABA</span><span>${t.entregas.caba}</span></div>
-    <div class="sum-row"><span>GBA1</span><span>${t.entregas.gba1}</span></div>
-    <div class="sum-row"><span>GBA2</span><span>${t.entregas.gba2}</span></div>
-    <div class="sum-row"><span>GBA3</span><span>${t.entregas.gba3}</span></div>
-    <div class="sum-row"><span>Bicicletas</span><span>${t.bicis}</span></div>
-    <div class="sum-row"><span>Colectas</span><span>${t.colectas.length} (${colPkds} pkds)</span></div>
-    <div class="sum-row"><span>Km recorridos</span><span>${t.kmF>t.kmI?t.kmF-t.kmI:0} km</span></div>
-    <div class="sum-row"><span>Combustible</span><span>${fmt(totComb)}</span></div>
-    <div class="sum-row"><span>Peajes</span><span>${fmt(totPeaj)}</span></div>
-    <div class="sum-total"><span>GANANCIA</span><span>${fmt(gainT())}</span></div>`;
-  openModal('m-close');
+  const tC=t.comb.reduce((a,c)=>a+c.monto,0);
+  const tP=t.peajes.reduce((a,p)=>a+p.monto,0);
+  const cp=t.cols.reduce((a,c)=>a+c.total,0);
+  document.getElementById('close-sum').innerHTML=`
+    <div class="smr"><span>Fecha</span><span>${t.label}</span></div>
+    <div class="smr"><span>Paquetes cargados</span><span>${t.cargados}</span></div>
+    <div class="smr"><span>Total entregados</span><span>${totE()+t.bicis}</span></div>
+    <div class="smr"><span>CABA</span><span>${t.ent.caba}</span></div>
+    <div class="smr"><span>GBA1</span><span>${t.ent.gba1}</span></div>
+    <div class="smr"><span>GBA2</span><span>${t.ent.gba2}</span></div>
+    <div class="smr"><span>GBA3</span><span>${t.ent.gba3}</span></div>
+    <div class="smr"><span>Bicicletas</span><span>${t.bicis}</span></div>
+    <div class="smr"><span>Colectas</span><span>${t.cols.length} (${cp} pkds)</span></div>
+    <div class="smr"><span>Km recorridos</span><span>${t.kmF>t.kmI?t.kmF-t.kmI:0} km</span></div>
+    <div class="smr"><span>Combustible</span><span>${fmt(tC)}</span></div>
+    <div class="smr"><span>Peajes</span><span>${fmt(tP)}</span></div>
+    <div class="smr-tot"><span>GANANCIA</span><span>${fmt(gainT())}</span></div>`;
+  openM('m-close');
 }
 
 function confirmClose(){
   const t=S.today;
-  const totComb=t.combustible.reduce((a,c)=>a+c.monto,0);
-  const totPeaj=t.peajes.reduce((a,p)=>a+p.monto,0);
-  S.history.push({
-    iso:t.iso,label:t.label,vehicleId:S.activeVeh,
-    cargados:t.cargados,entregas:{...t.entregas},
-    noEntregados:[...t.noEntregados],bicis:t.bicis,
-    colectas:[...t.colectas],
+  const tC=t.comb.reduce((a,c)=>a+c.monto,0);
+  const tP=t.peajes.reduce((a,p)=>a+p.monto,0);
+  S.hist.push({
+    iso:t.iso,label:t.label,vehId:S.aVeh,
+    cargados:t.cargados,ent:{...t.ent},
+    ne:[...t.ne],bicis:t.bicis,
+    cols:[...t.cols],
     kmI:t.kmI,kmF:t.kmF,
-    combustible:[...t.combustible],combustibleTotal:totComb,
-    peajes:[...t.peajes],peajesTotal:totPeaj,
-    totalE:totE()+t.bicis,gananciaTotal:gainT()
+    comb:[...t.comb],ct:tC,
+    peajes:[...t.peajes],pt:tP,
+    te:totE()+t.bicis,gt:gainT()
   });
-  S.today=freshDay();S.lastColTime=null;S.lastColZone=null;
-  if(_colTimer){clearInterval(_colTimer);_colTimer=null}
-  closeModal('m-close');toast('🎉 ¡Día cerrado!');
-  go('s-history');renderAll();
+  S.today=freshDay();S.lct=null;S.lcz=null;
+  if(_ctm){clearInterval(_ctm);_ctm=null}
+  closeM('m-close');toast('🎉 ¡Día cerrado!');go('s-hist');rAll();
 }
 
-// ── HISTORY DETAIL ──
-function showHistDetail(idx){
-  const d=S.history[idx];
-  const colPkds=d.colectas?d.colectas.reduce((a,c)=>a+c.total,0):0;
-  document.getElementById('m-hist-title').textContent=d.label;
-  document.getElementById('m-hist-body').innerHTML=`
-    <div class="sum-row"><span>Ganancia</span><span style="color:var(--gold);font-weight:700">${fmt(d.gananciaTotal)}</span></div>
-    <div class="sum-row"><span>Cargados / Entregados</span><span>${d.cargados} / ${d.totalE}</span></div>
-    <div class="sum-row"><span>CABA</span><span>${d.entregas.caba}</span></div>
-    <div class="sum-row"><span>GBA1</span><span>${d.entregas.gba1}</span></div>
-    <div class="sum-row"><span>GBA2</span><span>${d.entregas.gba2}</span></div>
-    <div class="sum-row"><span>GBA3</span><span>${d.entregas.gba3}</span></div>
-    <div class="sum-row"><span>Bicicletas</span><span>${d.bicis}</span></div>
-    <div class="sum-row"><span>Colectas</span><span>${d.colectas?d.colectas.length:0} (${colPkds} pkds)</span></div>
-    <div class="sum-row"><span>Km recorridos</span><span>${d.kmF>d.kmI?d.kmF-d.kmI:0} km</span></div>
-    <div class="sum-row"><span>Combustible</span><span>${fmt(d.combustibleTotal)}</span></div>
-    <div class="sum-row"><span>Peajes</span><span>${fmt(d.peajesTotal)}</span></div>
-    ${d.colectas&&d.colectas.length?'<div style="margin-top:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text3)">Detalle colectas</div>'+
-      d.colectas.map(c=>`<div class="sum-row" style="font-size:13px">
-        <span>Colecta #${c.num} · ${c.hora}</span><span>${c.total} pkds (F:${c.flex} P:${c.part})</span>
-      </div>`).join(''):''}`;
-  openModal('m-hist');
-}
-function deleteHist(idx){
-  if(!confirm('¿Eliminar este registro?'))return;
-  S.history.splice(idx,1);closeModal('m-hist');renderAll();
-}
+// ── HIST DETAIL ──
+function showHDet(idx){
+  const d=S.hist[idx];
+  const cp=d.cols?d.cols.reduce((a,c)=>a+c.total,0):0;
+  document.getElementById('mh-title').textContent=d.label;
 
-// ═══════════════════════════════════════
+  // Build colecta detail with zone pills
+  let colDet='';
+  if(d.cols&&d.cols.length){
+    colDet='<div style="margin:14px 0 6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--t3)">Colectas</div>'+
+      d.cols.map(col=>{
+        const lines=[];
+        ZS.forEach(z=>{if(col.df[z]>0)lines.push(`<div class="chc-line"><span class="chc-qty">${col.df[z]}</span><span class="chc-type">FLEX</span><span class="pill ${ZP[z]}" style="font-size:10px;padding:3px 9px">${ZL[z]}</span></div>`)});
+        ZS.forEach(z=>{if(col.dp[z]>0)lines.push(`<div class="chc-line"><span class="chc-qty">${col.dp[z]}</span><span class="chc-type">PART</span><span class="pill ${ZP[z]}" style="font-size:10px;padding:3px 9px">${ZL[z]}</span></div>`)});
+        return`<div class="chc" style="margin-bottom:8px"><div class="chc-title">Colecta #${col.num} <span style="font-size:12px;font-weight:400;color:var(--t2)">· ${col.hora} · ${col.total} pkds</span></div>${lines.join('')}</div>`;
+      }).join('');
+  }
+
+  document.getElementById('mh-body').innerHTML=`
+    <div class="smr"><span>Ganancia</span><span style="color:var(--gold);font-weight:700">${fmt(d.gt)}</span></div>
+    <div class="smr"><span>Cargados / Entregados</span><span>${d.cargados} / ${d.te}</span></div>
+    <div class="smr"><span>CABA</span><span>${d.ent.caba}</span></div>
+    <div class="smr"><span>GBA1</span><span>${d.ent.gba1}</span></div>
+    <div class="smr"><span>GBA2</span><span>${d.ent.gba2}</span></div>
+    <div class="smr"><span>GBA3</span><span>${d.ent.gba3}</span></div>
+    <div class="smr"><span>Bicicletas</span><span>${d.bicis}</span></div>
+    <div class="smr"><span>Colectas</span><span>${d.cols?d.cols.length:0} (${cp} pkds)</span></div>
+    <div class="smr"><span>Km recorridos</span><span>${d.kmF>d.kmI?d.kmF-d.kmI:0} km</span></div>
+    <div class="smr"><span>Combustible</span><span>${fmt(d.ct)}</span></div>
+    <div class="smr"><span>Peajes</span><span>${fmt(d.pt)}</span></div>
+    ${colDet}`;
+  openM('m-hdet');
+}
+function delHist(idx){if(!confirm('¿Eliminar este registro?'))return;S.hist.splice(idx,1);closeM('m-hdet');rAll()}
+
+// ══════════════════════════
 //  NAV & MODAL
-// ═══════════════════════════════════════
+// ══════════════════════════
 function go(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  const btn=document.querySelector(`[data-s="${id}"]`);if(btn)btn.classList.add('active');
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  const btn=document.querySelector(`[data-s="${id}"]`);if(btn)btn.classList.add('on');
   window.scrollTo(0,0);
 }
-function openModal(id){document.getElementById(id).classList.add('open')}
-function closeModal(id){document.getElementById(id).classList.remove('open')}
-document.querySelectorAll('.overlay').forEach(o=>
-  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+function openM(id){document.getElementById(id).classList.add('on')}
+function closeM(id){document.getElementById(id).classList.remove('on')}
+document.querySelectorAll('.ov').forEach(o=>
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on')}));
 
-// ═══════════════════════════════════════
-//  TOAST
-// ═══════════════════════════════════════
 function toast(msg){
   const el=document.getElementById('toast');
-  el.textContent=msg;el.classList.add('show');
-  clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),2400);
+  el.textContent=msg;el.classList.add('on');
+  clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('on'),2400);
 }
 
-// ═══════════════════════════════════════
+// ══════════════════════════
 //  INIT
-// ═══════════════════════════════════════
+// ══════════════════════════
 load();
-renderAll();
+initTheme();
+rAll();
 
-// Live timer for colectas screen
+// Live timer for colectas
 setInterval(()=>{
-  if(document.getElementById('s-colectas').classList.contains('active')&&S.lastColTime)
-    renderColectas();
+  if(document.getElementById('s-col').classList.contains('on')&&S.lct)rColectas();
 },1000);
 </script>
 </body>
 </html>
+
